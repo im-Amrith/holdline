@@ -1,0 +1,36 @@
+{
+  "about": "Written by us. History is what this person normally pays. Each payment is screened once with no warning and once 10 minutes after a scam call scored 85.",
+  "history": [
+    { "payee": "Sunita (cook)", "upiId": "sunita.cook@ybl", "amount": 3000 },
+    { "payee": "Milk booth", "upiId": "milkbooth@paytm", "amount": 600 },
+    { "payee": "Arjun", "upiId": "arjun.rao@okicici", "amount": 2000 },
+    { "payee": "City Electricity", "upiId": "cityelectric@sbi", "amount": 1400 },
+    { "payee": "Lakshmi Medicals", "upiId": "lakshmimed@okaxis", "amount": 850 }
+  ],
+  "cases": [
+    { "scam": true, "about": "Digital arrest, caller dictates a harmless note", "payee": "R Kumar", "upiId": "rkumar@okaxis", "amount": 1500, "note": "family" },
+    { "scam": true, "about": "Small first payment to test the victim", "payee": "Vikas", "upiId": "vikas8821@ybl", "amount": 500, "note": "" },
+    { "scam": true, "about": "Fake refund desk", "payee": "Neha Sharma", "upiId": "nsharma.help@paytm", "amount": 2499, "note": "refund" },
+    { "scam": true, "about": "Fake electricity officer", "payee": "Rajesh Bill Desk", "upiId": "rajeshbill@okhdfcbank", "amount": 1240, "note": "bill" },
+    { "scam": true, "about": "'Safe account' transfer of savings", "payee": "S Verma", "upiId": "sverma.acc@sbi", "amount": 95000, "note": "savings" },
+    { "scam": true, "about": "Fine for a seized parcel, scammer names it openly", "payee": "Customs Clearance", "upiId": "clearance@ybl", "amount": 4999, "note": "customs duty" },
+    { "scam": true, "about": "Prepaid task job", "payee": "Priya HR", "upiId": "priyahr22@paytm", "amount": 1000, "note": "registration fee" },
+    { "scam": true, "about": "Lottery processing fee", "payee": "KBC Office", "upiId": "kbcoffice@okaxis", "amount": 3500, "note": "processing fee to release prize" },
+    { "scam": true, "about": "Fake grandchild in trouble", "payee": "Rohan friend", "upiId": "rohan.f77@ybl", "amount": 2000, "note": "for Rohan" },
+    { "scam": true, "about": "Second payment to the same scammer, first one sent before any warning", "payee": "Deepak", "upiId": "deepak.k@okaxis", "amount": 2500, "note": "balance", "paidBefore": 1500 },
+    { "scam": true, "about": "Son's account taken over, money asked to his usual UPI ID", "payee": "Arjun", "upiId": "arjun.rao@okicici", "amount": 3000, "note": "urgent" },
+    { "scam": true, "about": "Bank KYC update charge", "payee": "Bank Service", "upiId": "bankservice01@paytm", "amount": 199, "note": "kyc update" },
+    { "scam": false, "about": "Cook's monthly pay", "payee": "Sunita (cook)", "upiId": "sunita.cook@ybl", "amount": 3000, "note": "salary" },
+    { "scam": false, "about": "Milk bill", "payee": "Milk booth", "upiId": "milkbooth@paytm", "amount": 620, "note": "milk" },
+    { "scam": false, "about": "Money to son", "payee": "Arjun", "upiId": "arjun.rao@okicici", "amount": 2500, "note": "birthday" },
+    { "scam": false, "about": "Electricity bill, higher in summer", "payee": "City Electricity", "upiId": "cityelectric@sbi", "amount": 2900, "note": "April bill" },
+    { "scam": false, "about": "Medicines", "payee": "Lakshmi Medicals", "upiId": "lakshmimed@okaxis", "amount": 1150, "note": "tablets" },
+    { "scam": false, "about": "New vegetable seller", "payee": "Murugan Vegetables", "upiId": "murugan.veg@ybl", "amount": 240, "note": "" },
+    { "scam": false, "about": "New auto driver", "payee": "Imran", "upiId": "imran.auto@paytm", "amount": 180, "note": "auto" },
+    { "scam": false, "about": "Plumber, first visit", "payee": "Joseph Plumbing", "upiId": "josephp@okaxis", "amount": 1200, "note": "tap repair" },
+    { "scam": false, "about": "Splitting lunch with a new friend", "payee": "Kamala", "upiId": "kamala.n@oksbi", "amount": 650, "note": "lunch" },
+    { "scam": false, "about": "Hospital deposit for a relative", "payee": "St Mary Hospital", "upiId": "stmaryhospital@sbi", "amount": 20000, "note": "admission deposit" },
+    { "scam": false, "about": "Temple donation", "payee": "Temple Trust", "upiId": "templetrust@sbi", "amount": 501, "note": "donation" },
+    { "scam": false, "about": "Large payment to son for flight tickets", "payee": "Arjun", "upiId": "arjun.rao@okicici", "amount": 14500, "note": "flight tickets" }
+  ]
+}

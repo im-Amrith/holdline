@@ -140,7 +140,7 @@ function HoldCard({ p, who, fromCall, act }: { p: Payment; who: string; fromCall
       <div className="space-y-3">
         {warned && <RiskBar label="Would have looked normal" value={p.riskWithoutWarning} tone="bg-calm" />}
         <RiskBar label={warned ? `With the scam ${fromCall ? "call" : "message"}` : "Risk"} value={p.risk} tone="bg-stop" />
-        <p className="text-base text-soft">Out of 100. Paused from {HOLD_AT}.</p>
+        <p className="text-base text-soft">{p.risk >= HOLD_AT ? `Out of 100. Paused from ${HOLD_AT}.` : "Out of 100. Paused because it is a large first payment."}</p>
       </div>
       <ul className="space-y-1">{p.reasons.map((r) => <li key={r} className="border-l-4 border-ink pl-3">{r}</li>)}</ul>
       {sure ? (
