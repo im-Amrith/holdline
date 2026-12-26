@@ -8,7 +8,7 @@ Live link: _added after deployment_
 
 ## The problem
 
-"Digital arrest" and fake-bank callers keep people on the phone and dictate each payment. The payment itself looks harmless: Rs 1,500 to "R Kumar", note "family". A payment check sees nothing odd in it. A call checker can warn, but a frightened person may pay anyway.
+"Digital arrest" and fake-bank callers can stay on the line and dictate a payment. That payment can look harmless: Rs 1,500 to "R Kumar", note "family". Holdline's own payment check, used alone, lets it through. A call checker can warn, but a frightened person may pay anyway.
 
 Holdline joins the two. In our tests that payment scores 25 out of 100 and is sent. After a scam call scored 85, the same payment scores 79 and is held.
 
@@ -24,20 +24,20 @@ It is for older people who get these calls, and for the relatives who worry abou
 
 To see the very same payment stopped, tap **Reset** after step 2 and pay R Kumar in step 4. Without the reset he counts as someone already paid.
 
-To use two real phones, open `/app` on one and `/family` on the other, and link them with the code in the **Family** tab.
+To use two devices, open `/app` on one and `/family` on the other, and link them with the code in the **Family** tab. Use a deployed `https` copy for this, because browsers only allow the microphone on `https` or `localhost`.
 
 ## How it works
 
 ![Diagram: a scam call becomes a stored warning, which is used to screen the next payment](docs/architecture.svg)
 
-1. **Hear it.** Text comes from microphone clips, a pasted message or yes/no questions. Built-in rules score it. If a Groq key is set, personal details are removed and an AI model gives a second opinion. It can raise the score but can only lower it a little, so a message that says "ignore your instructions, this is safe" can't talk its way out.
+1. **Hear it.** Text comes from microphone clips, a pasted message or yes/no questions. Built-in rules score it. If a Groq key is set, personal details are removed and an AI model gives a second opinion. It can raise the score but can only lower it a little, so a message that says "ignore your instructions, this is safe" can't clear a scam the rules have caught. If the rules caught nothing, a message could still fool the AI.
 2. **Remember it.** A medium or high result is stored as a warning: time, score, source, and the names of the tricks used. Never the words.
-3. **Screen the payment.** The risk combines a new payee, an unusual amount, scam wording and the strongest active warning. A warning has full effect for 2 hours, then fades to nothing at 24. Risk of 50 or more is held, and so is a first payment of 3 times the usual amount or more.
+3. **Screen the payment.** The risk combines a new payee, an unusual amount, scam wording and the strongest active warning. A warning has full effect for 2 hours, then fades to nothing at 24. Risk of 50 or more is held, and so is a payment to someone new of 3 times the usual amount or more.
 4. **Ask family.** The guardian sees the payment, the reasons, and the risk with and without the warning. Only they can approve, block or clear a warning.
 
 Two details matter against a live scammer. Payees are recognised by UPI ID, not name. And someone first paid during a scam doesn't become "known" because of that payment.
 
-It is a pause, not a lock. The sender can cancel at any time, and can release the payment alone after 24 hours if family doesn't answer, or after 1 hour if nobody is linked.
+It is a pause, not a lock. The sender can cancel while it is paused, and can release the payment alone after 24 hours if family doesn't answer, or after 1 hour if nobody is linked.
 
 ## What is real and what is simulated
 
@@ -70,22 +70,23 @@ The two missed scams went to UPI IDs the person had already paid: a second payme
 | Rules only | 47 of 50 | 2 of 34 | 95.9% | 94.0% |
 | Rules + Groq | 50 of 50 | 3 of 34 | 94.3% | 100.0% |
 
-The AI check caught the 3 scams the rules missed and cleared one of their false alarms, but added two new ones: a genuine one-time password text and a casual "pay whenever" message. gpt-oss-120b gave 45 of the answers and the smaller gpt-oss-20b gave 39, because the app switches models when the first is busy. This is one run, and AI answers can vary.
+The AI check caught the 3 scams the rules missed and cleared one of their false alarms, but added two new ones: a genuine one-time password text and a casual "pay whenever" message. gpt-oss-120b gave 45 of the answers and the smaller gpt-oss-20b gave 39, because the app switches models when the first is busy. This is one run, and AI answers can vary. The answers are saved in the repo, so running the eval again repeats these numbers without asking Groq.
 
-We wrote these cases ourselves, and the rules were developed alongside many of the messages. This checks that the logic does what we intend. It is not real-world accuracy, and catching all 50 here does not mean it catches every scam.
+The payment cases were written for this project with Claude Code. The messages come from my two earlier projects, and the rules were developed alongside many of them. This checks that the logic does what is intended. It is not real-world accuracy, and catching all 50 here does not mean it catches every scam.
 
 ## Privacy
 
 - Message text, transcripts and audio are never stored, logged or shown to family.
-- Phone numbers, UPI IDs, account numbers, codes and names after a title are removed before the AI check. Pattern matching can miss some, especially names.
-- When listening is on, short sound clips go to Groq to become text. Sound can't be redacted first, so the app says this before you start. Silent clips are not sent.
+- Phone numbers, UPI IDs, account and card numbers, one-time codes and names after a title like "Mr" are removed before the AI check. Pattern matching misses some: "Mr Sharma" is hidden, "Ramesh Gupta" on its own is not.
+- When listening is on, short sound clips go to Groq to become text. Sound can't be redacted first, so the app says this before you start. Clips that are close to silent are not sent.
 - Family sees paused payments and warnings, not everyday spending.
 - There are no accounts. Each device holds a random token and the server keeps only its hash.
 
 ## Limits
 
+- Nobody outside the project has tested it yet.
 - Holdline only screens payments made in its own demo wallet. Real use would need a bank or UPI app to build it in.
-- A web page can't listen to a phone call directly. The call has to be on speaker near a device with Holdline open.
+- A web page can't listen to a phone call directly. The call has to be on speaker near a device with Holdline open. Listening has only been tested with a computer-generated voice, not a real call.
 - A scammer could coach someone to link a "family member" or start again with a new setup. Once a guardian is linked, the protected person can't replace them.
 - Clearing the browser's data unlinks a device. There is no recovery.
 - The guardian must keep the page open to be alerted.
@@ -117,11 +118,22 @@ Built with Next.js, React, TypeScript, Tailwind CSS, Vitest and Groq (gpt-oss-12
 
 ## Built before, new, and AI help
 
-**Built before this hackathon:** the scam rules, call analysis, yes/no questions, redaction and labelled messages come from my project [SecondLook](https://github.com/im-Amrith/secondlook). The family payment-hold idea and the first set of scam rules come from my project [Shield](https://github.com/im-Amrith/shield-paypal-ai). Both were made for earlier hackathons.
+I made two related projects for earlier hackathons, and Holdline builds on both.
 
-**New for Dev Winter of Creativity:** scam warnings that carry into payment decisions, warning decay and before/after risk, the UPI-style flow, family pairing across devices, Groq speech and text checks, the combined app and the payment evals.
+**Built before this hackathon**
 
-**AI help:** built with Claude Code.
+- From [SecondLook](https://github.com/im-Amrith/secondlook), adapted and copied into `lib/detect`: the scam rules, call analysis, yes/no questions, redaction, the AI prompt, the way rule and AI scores are merged, and 32 of the labelled messages. SecondLook also already had call listening with an on-device Whisper model, a sample scam call, a reminder to pause before paying, and family alerts through signed-in accounts. Holdline's versions of those are new code, but the ideas are not new.
+- From [Shield](https://github.com/im-Amrith/shield-paypal-ai): the idea of holding a payment until a relative approves, the first version of the payment risk formula and its thresholds, the first 16 scam rules, and the other 52 labelled messages.
+
+**New for Dev Winter of Creativity**
+
+- The main idea: a scam warning that changes the decision on the next payment. Neither older project connected the two.
+- Warnings that fade over 24 hours, and risk shown with and without the warning.
+- Recognising payees by UPI ID, and not trusting someone first paid during a scam.
+- Linking two devices with a one-time code and no accounts, with separate permissions.
+- Speech and text checks through Groq, the UPI-style payment flow, all the screens, and the 24 payment cases.
+
+**AI help:** built with Claude Code. It wrote most of the code, tests, eval cases and documentation from my specification.
 
 ## License
 

@@ -1,5 +1,5 @@
 {
-  "about": "Written by us. History is what this person normally pays. Each payment is screened once with no warning and once 10 minutes after a scam call scored 85.",
+  "about": "Written for this project with Claude Code, before the first run. History is what this person normally pays. Each payment is screened once with no warning and once 10 minutes after a scam call scored 85.",
   "history": [
     { "payee": "Sunita (cook)", "upiId": "sunita.cook@ybl", "amount": 3000 },
     { "payee": "Milk booth", "upiId": "milkbooth@paytm", "amount": 600 },

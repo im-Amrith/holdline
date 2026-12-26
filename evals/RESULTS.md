@@ -1,6 +1,6 @@
 # Eval results
 
-Made by `npm run eval`. We wrote the payment cases and most of the messages ourselves, so treat this as a check that the logic does what we intend, not as real-world accuracy.
+Made by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's two earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.
 
 ## Messages
 

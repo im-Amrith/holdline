@@ -77,6 +77,7 @@ export function CallTab({ token, aiEnabled, guardianName, refresh }: { token: st
           {state.lines.slice(-3).map((l) => <p key={`${l.at}${l.text}`} className="pop w-fit max-w-[92%] rounded-2xl rounded-bl-none bg-white px-4 py-2.5 text-lg leading-snug">{l.text}</p>)}
           {state.lines.length === 0 && <p>Put the call on speaker. What the caller says will show here.</p>}
         </div>
+        {reply?.aiNote && <p className="text-base text-soft">{reply.aiNote}</p>}
         <Problem>{guard.error}</Problem>
         <button className="btn mt-auto border-ink bg-white" onClick={guard.stop}>Stop</button>
       </section>

@@ -98,7 +98,7 @@ function paymentEval() {
   for (const { c, off, on } of rows) say(`| ${c.about} (Rs ${c.amount}) | ${c.scam ? "Scam" : "Genuine"} | ${cell(off)} | ${cell(on)} |`);
 }
 
-say("# Eval results\n\nMade by `npm run eval`. We wrote the payment cases and most of the messages ourselves, so treat this as a check that the logic does what we intend, not as real-world accuracy.\n");
+say("# Eval results\n\nMade by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's two earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.\n");
 void messageEval().then(() => {
   paymentEval();
   writeFileSync("evals/RESULTS.md", out.join("\n") + "\n");
