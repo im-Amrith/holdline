@@ -8,7 +8,11 @@
 
 **Built with:** Next.js, React, TypeScript, Tailwind CSS, Groq, gpt-oss-120b, Whisper, Vitest, Render
 
-**Links (add before submitting):** live app, video, GitHub repository
+**Links:**
+
+- Live app: _add the Render link_
+- Video: _add the YouTube link_
+- Code: https://github.com/im-Amrith/holdline
 
 ---
 
@@ -29,7 +33,7 @@ Holdline carries the warning from the call to the payment.
 3. **It pauses the payment.** The same Rs 1,500 that would have gone straight through is now held. Her money stays where it is.
 4. **It asks her family.** Her daughter sees the payment on her own phone, why it was paused, and the risk with and without the scam call. She taps Block or Approve.
 
-In our test, that payment scores 25 out of 100 on its own and 79 after a scam call scored 85. Holdline pauses payments from 50.
+In our test, that payment scores 25 out of 100 on its own and 79 after a scam call scored 85. Holdline pauses payments from 50. In the video the sample call scores higher, so the payment reaches 86.
 
 ## Who it is for
 
@@ -104,6 +108,10 @@ Holdline is a new project, designed and built during Dev Winter of Creativity. I
 
 - From SecondLook: the scam detection code (rules, call analysis, yes/no questions, redaction, AI prompt and score merging), adapted for Holdline, and 32 labelled test messages. It also had earlier versions of call listening, a sample call and family alerts, which I rebuilt here with new code.
 - From Shield: the idea of holding a payment for a relative to approve, the starting point for the payment risk formula, the first 16 scam rules, and 52 labelled test messages.
+
+## About the video
+
+The narrator and the caller are computer-generated voices. The app was filmed with AI answers recorded earlier from the live app for the same lines, so it shows real answers but not a live AI connection.
 
 ## Who did what
 
