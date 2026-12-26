@@ -4,7 +4,9 @@
 
 ![A paused payment on Asha's phone, and the risk with and without the scam call on her daughter's phone](docs/img/held.png)
 
-Live link: _added after deployment_
+**[Try the live demo](https://holdline-btdf.onrender.com/demo)** (no login) | **[Watch the video, 2:58](https://youtu.be/i-LLeHVMWmY)**
+
+The live copy is on Render's free plan, so the first visit after a quiet spell can be slow while it wakes up.
 
 ## The problem
 

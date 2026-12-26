@@ -10,8 +10,8 @@
 
 **Links:**
 
-- Live app: _add the Render link_
-- Video: _add the YouTube link_
+- Live app: https://holdline-btdf.onrender.com/demo
+- Video: https://youtu.be/i-LLeHVMWmY
 - Code: https://github.com/im-Amrith/holdline
 
 ---
