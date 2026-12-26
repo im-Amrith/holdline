@@ -88,21 +88,23 @@ Next:
 - Test it with older people and their families.
 - Explore how a bank or UPI app could use the same warning, since they are the ones who can pause real money.
 
-## Built before, new, and AI help
+## A new project, built on two earlier ideas
 
-I made two related projects for earlier hackathons, and Holdline builds on both.
+Holdline is a new project, designed and built during Dev Winter of Creativity. It combines the ideas behind two of my earlier hackathon projects, but it is not a merge of the two apps. SecondLook could spot a scam but couldn't stop a payment. Shield could hold a payment but knew nothing about the scam call behind it. Holdline is built around the missing link: **the scam warning follows the person into their next payment.**
 
-**Built before this hackathon**
+**New in Holdline**
 
-- From **SecondLook**: the scam rules, call analysis, yes/no questions, redaction, the AI prompt, the way rule and AI scores are merged, and 32 of the labelled messages. SecondLook also already had call listening with an on-device Whisper model, a sample scam call, a reminder to pause before paying, and family alerts through signed-in accounts. Holdline's versions of those are new code, but the ideas are not new.
-- From **Shield**: the idea of holding a payment until a relative approves, the first version of the payment risk formula and its thresholds, the first 16 scam rules, and the other 52 labelled messages.
-
-**New for Dev Winter of Creativity**
-
-- The main idea: a scam warning that changes the decision on the next payment. Neither older project connected the two.
+- Scam warnings that change the decision on the next payment. Neither earlier project did this.
 - Warnings that fade over 24 hours, and risk shown with and without the warning.
 - Recognising payees by UPI ID, and not trusting someone first paid during a scam.
 - Linking two devices with a one-time code and no accounts, with separate permissions.
-- Speech and text checks through Groq, the UPI-style payment flow, all the screens, and the 24 payment cases.
+- Speech and text checks through Groq, the UPI-style payment flow, the server, all the screens, and the 24 payment cases.
 
-**AI help:** built with Claude Code. It wrote most of the code, tests, eval cases and documentation from my specification.
+**Reused from my earlier projects**
+
+- From SecondLook: the scam detection code (rules, call analysis, yes/no questions, redaction, AI prompt and score merging), adapted for Holdline, and 32 labelled test messages. It also had earlier versions of call listening, a sample call and family alerts, which I rebuilt here with new code.
+- From Shield: the idea of holding a payment for a relative to approve, the starting point for the payment risk formula, the first 16 scam rules, and 52 labelled test messages.
+
+## Who did what
+
+I came up with the project, wrote the specification of what had to be built, managed the work and did the testing. Claude, through Claude Code, wrote most of the code and the evals, and ran automated checks along the way. I was the orchestrator, and Claude was the genius who made it a reality.
