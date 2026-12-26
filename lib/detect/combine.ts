@@ -68,7 +68,7 @@ export function combine(rules: RulesResult, ai: AiVerdict | null, opts: CombineO
   // Use the model's words when it agrees with the final level; otherwise our own safe advice.
   const aiAgrees = LEVEL_RANK[ai.level] >= LEVEL_RANK[level];
   const advice = ai.advice && aiAgrees ? ai.advice : adviceFor(level, [...rules.signals, ...aiSignals]);
-  const explanation = ai.explanation || rules.explanation;
+  const explanation = ai.explanation && aiAgrees ? ai.explanation : rules.explanation;
 
   return {
     score,
