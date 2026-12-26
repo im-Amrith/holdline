@@ -5,7 +5,7 @@ import { api, messageOf } from "@/lib/client/api";
 import type { CircleView, Payment } from "@/lib/types";
 import { Barrier } from "./Barrier";
 import { StateIcon } from "./icons";
-import { clock, FullScreen, PaymentRow, Problem, rupees } from "./ui";
+import { Avatar, clock, FullScreen, PaymentRow, Problem, rupees } from "./ui";
 
 export interface Example { payee: string; upiId: string; amount: string; note: string }
 const EMPTY: Example = { payee: "", upiId: "", amount: "", note: "" };
@@ -46,7 +46,11 @@ export function PayTab({ token, view, refresh, examples = [] }: { token: string;
         <h2 className="text-3xl">Send money</h2>
         <p className="text-base text-soft">Demo wallet. No real money moves.</p>
         {examples.map((x) => (
-          <button key={x.payee} type="button" className="btn border-line bg-white text-base" onClick={() => setForm(x)}>Fill in {x.payee}, Rs {x.amount}</button>
+          <button key={x.payee} type="button" className="card flex min-h-16 w-full items-center gap-3 px-4 py-2 text-left transition-transform active:scale-[0.98]" onClick={() => setForm(x)}>
+            <Avatar name={x.payee} />
+            <span className="flex-1 font-bold">Fill in {x.payee}</span>
+            <span className="font-bold">{rupees(Number(x.amount))}</span>
+          </button>
         ))}
         {FIELDS.map((f) => (
           <label key={f.id} className="block font-bold">
@@ -61,7 +65,7 @@ export function PayTab({ token, view, refresh, examples = [] }: { token: string;
       {view.payments.length > 0 && (
         <section>
           <h2 className="text-2xl">Your payments</h2>
-          <ul>{view.payments.slice(0, 20).map((p) => <PaymentRow key={p.id} p={p} onOpen={() => setOpen(p)} />)}</ul>
+          <ul className="card mt-3 overflow-hidden">{view.payments.slice(0, 20).map((p) => <PaymentRow key={p.id} p={p} onOpen={() => setOpen(p)} />)}</ul>
         </section>
       )}
     </div>
@@ -84,17 +88,17 @@ function PaymentScreen({ p, token, view, onChange, onClose }: { p: Payment; toke
     const canRelease = view.now >= (p.releaseAt ?? Infinity);
     const when = `${new Date(p.releaseAt ?? 0).toDateString() === new Date(view.now).toDateString() ? "today" : "tomorrow"} at ${clock(p.releaseAt ?? 0)}`;
     return (
-      <FullScreen tone="bg-caution text-ink" label="We've paused this payment">
-        <h2 className="text-[2.6rem]">We&apos;ve paused this payment</h2>
+      <FullScreen tone="medium" label="We've paused this payment">
+        <h2 className="text-[2.5rem] leading-[1.05] tracking-tight">We&apos;ve paused this payment</h2>
         <Barrier from={rupees(p.amount)} to={p.payee} />
         <p className="mt-4 text-xl font-bold">Your money is still in your account.</p>
-        <ul className="mt-3 space-y-2">{p.reasons.map((r) => <li key={r} className="border-l-4 border-ink pl-3">{r}</li>)}</ul>
+        <ul className="mt-3 space-y-2">{p.reasons.map((r) => <li key={r} className="rounded-xl bg-white/45 px-4 py-2.5">{r}</li>)}</ul>
         <p className="mt-4 text-xl">{view.guardianName ? <><strong>We&apos;ve asked {view.guardianName}</strong> to check it. You don&apos;t need to do anything.</> : "No family member is linked yet. Take a moment and ask someone you trust."}</p>
-        <div className="mt-auto space-y-3 pt-5">
+        <div className="dock space-y-3">
           <Problem>{error}</Problem>
           <button className="btn bg-ink text-white" onClick={() => act("cancel")}>Cancel this payment</button>
           {canRelease ? <button className="btn border-ink" onClick={() => act("release")}>Send it anyway</button> : <p className="text-base">If nobody answers, you can send it yourself {when}.</p>}
-          <button className="btn font-normal underline" onClick={onClose}>Back to payments</button>
+          <button className="min-h-12 w-full font-bold underline underline-offset-4" onClick={onClose}>Back to payments</button>
         </div>
       </FullScreen>
     );
@@ -103,7 +107,7 @@ function PaymentScreen({ p, token, view, onChange, onClose }: { p: Payment; toke
   const gone = p.status === "sent" || p.status === "approved";
   const title = { sent: "Payment sent", approved: `${family} approved it`, blocked: `${family} blocked it`, cancelled: "Payment cancelled" }[p.status];
   return (
-    <FullScreen tone="bg-calm text-white" label={title}>
+    <FullScreen tone="low" label={title}>
       <StateIcon level={p.status === "blocked" ? "high" : "low"} className="size-20" />
       <h2 className="mt-4 text-5xl">{title}</h2>
       {(gone || p.status === "blocked") && <Barrier from={rupees(p.amount)} to={p.payee} open={gone} />}

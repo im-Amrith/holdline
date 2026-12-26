@@ -38,15 +38,15 @@ export function CheckTab({ token, refresh }: { token: string; refresh: () => voi
       <div aria-live="polite">
         {result && (
           <section className="space-y-4">
-            <div className={`rounded-lg p-4 ${TONE[result.level]}`}>
+            <div className={`rounded-3xl p-5 ${TONE[result.level]}`}>
               <h3 className="flex items-center gap-3 text-2xl"><StateIcon level={result.level} className="size-10 shrink-0" />{TITLE[result.level]}</h3>
               <p className="mt-2 text-lg font-bold">{result.advice}</p>
             </div>
             <p>{result.explanation}</p>
             {result.signals.length > 0 && (
-              <dl className="space-y-3">
+              <dl className="card divide-y divide-line/60 px-4">
                 {result.signals.map((s, i) => (
-                  <div key={i} className="border-l-4 border-ink pl-3"><dt className="font-bold">{s.label}</dt><dd>{s.why}</dd></div>
+                  <div key={i} className="py-3"><dt className="font-bold">{s.label}</dt><dd>{s.why}</dd></div>
                 ))}
               </dl>
             )}

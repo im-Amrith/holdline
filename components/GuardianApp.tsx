@@ -74,22 +74,22 @@ export function GuardianApp({ token, onUnknown, onView, notifications = true }: 
       ) : (
         <StatusBand level="low" title={`All quiet for ${who}`} />
       )}
-      <main className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4 pb-8">
+      <main className="min-h-0 flex-1 space-y-6 overflow-y-auto p-4 pt-5 pb-8">
         {offline && <Problem>Can&apos;t reach Holdline. Trying again.</Problem>}
         <Problem>{error}</Problem>
         <div aria-live="assertive" className="space-y-5 empty:hidden">
           {held.map((p) => <HoldCard key={p.id} p={p} who={who} fromCall={active?.source !== "message"} act={act} />)}
         </div>
-        {!held.length && <div><h2 className="text-3xl">Nothing to decide right now</h2><p className="mt-2">If a payment looks risky, it will wait here for you. Keep this page open.</p></div>}
+        {!held.length && <div className="card p-5"><h2 className="text-3xl">Nothing to decide right now</h2><p className="mt-2">If a payment looks risky, it will wait here for you. Keep this page open.</p></div>}
         {notifications && permission === "default" && (
           <button className="btn border-calm bg-white" onClick={async () => setPermission(await Notification.requestPermission())}>Notify me about paused payments</button>
         )}
         {view.warnings.length > 0 && (
           <section>
             <h2 className="text-2xl">Scam warnings</h2>
-            <ul>
+            <ul className="card mt-3 px-4">
               {view.warnings.map((w) => (
-                <li key={w.id} className="space-y-1 border-b border-line py-3">
+                <li key={w.id} className="space-y-1 border-b border-line/60 py-3 last:border-0">
                   <p className="font-bold">{w.source === "call" ? "Phone call" : w.source === "message" ? "Message" : "Web page"}, {agoText(view.now - w.at)}</p>
                   <ul className="list-disc pl-5">{w.signals.map((s) => <li key={s.label}>{s.label}</li>)}</ul>
                   <button className="min-h-12 font-bold underline" onClick={() => act("clear-warning", w.id)}>It was a false alarm</button>
@@ -102,7 +102,7 @@ export function GuardianApp({ token, onUnknown, onView, notifications = true }: 
         {past.length > 0 && (
           <section>
             <h2 className="text-2xl">Earlier paused payments</h2>
-            <ul>{past.slice(0, 20).map((p) => <PaymentRow key={p.id} p={p} />)}</ul>
+            <ul className="card mt-3 overflow-hidden">{past.slice(0, 20).map((p) => <PaymentRow key={p.id} p={p} />)}</ul>
           </section>
         )}
       </main>
@@ -120,10 +120,10 @@ function HoldCard({ p, who, fromCall, act }: { p: Payment; who: string; fromCall
   };
   const warned = p.risk !== p.riskWithoutWarning;
   return (
-    <article className="pop space-y-4 rounded-xl border-4 border-ink bg-white p-4">
+    <article className="card pop space-y-4 p-5">
       <div>
-        <h2 className="text-4xl">{rupees(p.amount)}</h2>
-        <p className="text-xl break-words">to <strong>{p.payee}</strong> <span className="text-base text-soft">{p.upiId}</span></p>
+        <h2 className="text-5xl tracking-tight">{rupees(p.amount)}</h2>
+        <p className="mt-1 text-xl break-words">to <strong>{p.payee}</strong> <span className="text-base text-soft">{p.upiId}</span></p>
         {p.note && <p>Note: {p.note}</p>}
       </div>
       <div className="space-y-3">
@@ -131,7 +131,7 @@ function HoldCard({ p, who, fromCall, act }: { p: Payment; who: string; fromCall
         <RiskBar label={warned ? `With the scam ${fromCall ? "call" : "message"}` : "Risk"} value={p.risk} tone="bg-stop" />
         <p className="text-base text-soft">{p.risk >= HOLD_AT ? `Out of 100. Paused from ${HOLD_AT}.` : "Out of 100. Paused because it is a large first payment."}</p>
       </div>
-      <ul className="space-y-1">{p.reasons.map((r) => <li key={r} className="border-l-4 border-ink pl-3">{r}</li>)}</ul>
+      <ul className="space-y-1">{p.reasons.map((r) => <li key={r} className="rounded-xl bg-mist px-3.5 py-2">{r}</li>)}</ul>
       {sure ? (
         <div className="space-y-3">
           <p className="text-lg font-bold">Have you spoken to {who} yourself?</p>

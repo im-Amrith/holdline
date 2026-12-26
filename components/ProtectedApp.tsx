@@ -35,17 +35,17 @@ export function ProtectedApp({ token, onUnknown, onView, examples, startTab = "c
       ) : (
         <StatusBand level="low" title="No scam warnings" />
       )}
-      <main className="min-h-0 flex-1 overflow-y-auto p-4 pb-5" key={tab}>
+      <main className="min-h-0 flex-1 overflow-y-auto p-5 pt-6" key={tab}>
         {offline && <Problem>Can&apos;t reach Holdline. Trying again.</Problem>}
         {tab === "call" && <CallTab token={token} aiEnabled={view.aiEnabled} guardianName={view.guardianName} refresh={refresh} />}
         {tab === "check" && <CheckTab token={token} refresh={refresh} />}
         {tab === "pay" && <PayTab token={token} view={view} refresh={refresh} examples={examples} />}
         {tab === "family" && <FamilyTab token={token} view={view} />}
       </main>
-      <nav aria-label="Sections" className="grid grid-cols-4 border-t-2 border-line bg-white">
+      <nav aria-label="Sections" className="card mx-3 mb-3 grid grid-cols-4 gap-1 rounded-[1.6rem] p-1.5">
         {TABS.map((t) => (
           <button key={t.id} aria-current={tab === t.id ? "page" : undefined} onClick={() => setTab(t.id)}
-            className="flex min-h-16 flex-col items-center justify-center border-t-6 border-transparent -outline-offset-4 aria-[current]:border-calm aria-[current]:font-bold aria-[current]:text-calm">
+            className="flex min-h-15 flex-col items-center justify-center rounded-[1.2rem] text-base -outline-offset-4 transition-colors duration-200 aria-[current]:bg-calm aria-[current]:font-bold aria-[current]:text-white">
             <TabIcon id={t.id} />
             {t.label}
           </button>

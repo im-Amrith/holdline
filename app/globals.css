@@ -11,6 +11,17 @@
   --color-calm: #0a5a45;
   --color-caution: #ffc81e;
   --color-stop: #b0141b;
+  /* The dark room the phones sit in. */
+  --color-night: #050d0a;
+  --color-fog: #b4c6be;
+  --color-mint: #7fdcb9;
+}
+
+/* The light a phone throws into the room. Registered so it can fade between colours. */
+@property --glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a5a45;
 }
 
 html {
@@ -39,40 +50,160 @@ button:not(:disabled) {
 
 @utility btn {
   display: flex;
-  min-height: 3.1rem;
+  min-height: 3.2rem;
   width: 100%;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  border-radius: 0.5rem;
-  border: 2px solid transparent;
-  padding: 0.5rem 1rem;
+  gap: 0.6rem;
+  border-radius: 1.1rem;
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(rgb(255 255 255 / 0.16), rgb(255 255 255 / 0) 55%);
+  background-origin: border-box;
+  box-shadow: 0 1px 2px rgb(5 13 10 / 0.2), 0 0.7rem 1.2rem -0.8rem rgb(5 13 10 / 0.55);
+  padding: 0.5rem 1.1rem;
   text-align: center;
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1.2;
+  transition: transform 140ms ease-out, box-shadow 140ms ease-out, filter 140ms ease-out;
+  &:hover:not(:disabled) { filter: brightness(1.06); }
+  &:active:not(:disabled) { transform: scale(0.975); box-shadow: 0 1px 2px rgb(5 13 10 / 0.3); }
   &:disabled {
     opacity: 0.55;
     cursor: not-allowed;
+    box-shadow: none;
   }
 }
 
 @utility field {
   width: 100%;
-  min-height: 3.1rem;
-  border-radius: 0.5rem;
-  border: 2px solid var(--color-soft);
+  min-height: 3.2rem;
+  border-radius: 0.9rem;
+  border: 1.5px solid #6d7f78;
   background: white;
-  padding: 0.5rem 0.75rem;
+  box-shadow: inset 0 2px 4px rgb(19 35 30 / 0.07);
+  padding: 0.5rem 0.9rem;
   font-size: 1.1rem;
 }
 
-/* The barrier: drops once when a payment is held. */
+@utility card {
+  border-radius: 1.35rem;
+  background: white;
+  box-shadow: 0 0 0 1px rgb(19 35 30 / 0.07), 0 1px 2px rgb(19 35 30 / 0.06), 0 1rem 1.8rem -1.2rem rgb(19 35 30 / 0.35);
+}
+
+/* Painted metal instead of flat colour, for the three signal states. */
+[data-tone="calm"] { background-image: linear-gradient(165deg, #0f7459, #0a5a45 45%, #063b2d); }
+[data-tone="caution"] { background-image: linear-gradient(165deg, #ffdc6b, #ffc81e 45%, #f5b000); }
+[data-tone="stop"] { background-image: linear-gradient(165deg, #c91f28, #b0141b 45%, #7d0910); }
+
+[data-tone="calm"] { --dock: #074032; }
+[data-tone="caution"] { --dock: #f6b304; }
+[data-tone="stop"] { --dock: #7f0a11; }
+/* Main actions stay on screen even when the text above them is long. */
+.dock {
+  position: sticky;
+  bottom: -1.5rem;
+  z-index: 1;
+  margin: auto -1.5rem -1.5rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: linear-gradient(transparent, var(--dock) 1.5rem);
+}
+
+/* ---- The room ---- */
+.room {
+  color: white;
+  background:
+    radial-gradient(90rem 40rem at 50% 118%, #12362a, transparent 70%),
+    radial-gradient(60rem 30rem at 50% -20%, #0e231c, transparent 70%),
+    var(--color-night);
+}
+
+/* ---- The phone ---- */
+@layer components {
+  .device {
+    --safe-top: 0px;
+    --glow: #12926f;
+    transition: --glow 900ms ease;
+  }
+  .side, .statusbar { display: none; }
+}
+/* The room is lit by whatever the phone is showing. A dialog covers the band, so it wins. */
+.device:has([data-tone="caution"], header[data-tone="stop"]) { --glow: #f0a800; }
+.device:has([data-tone="calm"][role="alertdialog"]) { --glow: #12b487; }
+.device:has([data-tone="caution"][role="alertdialog"]) { --glow: #f0a800; }
+.device:has([data-tone="stop"][role="alertdialog"]) { --glow: #ff2733; }
+
+@utility hardware {
+  --safe-top: 2.9rem;
+  position: relative;
+  isolation: isolate;
+  padding: 9px;
+  border: 3px solid transparent;
+  border-radius: 3.2rem;
+  background:
+    linear-gradient(#020403 0 0) padding-box,
+    linear-gradient(145deg, #a3b0ab, #2b3632 18%, #0c1210 42%, #38443f 70%, #0e1513 84%, #8c9994) border-box;
+  box-shadow:
+    inset 0 0 2px 1px rgb(255 255 255 / 0.14),
+    0 2.5rem 4rem -1.5rem rgb(0 0 0 / 0.85),
+    0 0 5rem -1rem color-mix(in oklab, var(--glow) 60%, transparent);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -42% -62%;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--glow) 46%, transparent), color-mix(in oklab, var(--glow) 14%, transparent) 55%, transparent);
+    pointer-events: none;
+  }
+  & > .device-screen { border-radius: 2.4rem; }
+  & > .side { display: block; }
+  & .statusbar { display: flex; }
+}
+.side {
+  position: absolute;
+  width: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #6e7a75, #1c2421);
+}
+.statusbar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 30;
+  height: 2.9rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 1.7rem 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  pointer-events: none;
+  color: var(--color-ink);
+}
+.device:has([data-tone="calm"], [data-tone="stop"]) .statusbar { color: white; }
+.device:has([data-tone="caution"]) .statusbar { color: var(--color-ink); }
+.device:has([data-tone="stop"][role="alertdialog"], [data-tone="calm"][role="alertdialog"]) .statusbar { color: white; }
+.device:has([data-tone="caution"][role="alertdialog"]) .statusbar { color: var(--color-ink); }
+
+/* The barrier: a signal head flashes and the boom drops once when a payment is held. */
 .boom {
   transform-origin: 0.9rem 50%;
-  background: repeating-linear-gradient(-60deg, var(--color-stop) 0 1.6rem, white 1.6rem 3.2rem);
-  animation: boom-drop 700ms cubic-bezier(0.3, 0, 0.3, 1.25) both;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.45), transparent 38%, rgb(0 0 0 / 0.28)),
+    repeating-linear-gradient(-60deg, #c4161e 0 1.6rem, white 1.6rem 3.2rem);
+  box-shadow: 0 0.7rem 0.8rem -0.4rem rgb(0 0 0 / 0.45);
+  animation: boom-drop 800ms 150ms cubic-bezier(0.3, 0, 0.3, 1.25) both;
 }
+.lamp {
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffb3b3, #ff2733 45%, #9c0a12);
+  box-shadow: 0 0 0.8rem 0.15rem rgb(255 39 51 / 0.85);
+  /* One flash a second, six times, then steady. */
+  animation: lamp 1s steps(1) 6;
+}
+.lamp + .lamp { animation-delay: -500ms; }
+@keyframes lamp { 50% { background: #3a0d10; box-shadow: none; } }
 @keyframes boom-drop {
   from { transform: rotate(-60deg); }
 }
@@ -81,12 +212,12 @@ button:not(:disabled) {
   display: flex;
   height: 3.5rem;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
   & > i {
     flex: 1;
     height: 100%;
     border-radius: 0.2rem;
-    background: currentColor;
+    background: linear-gradient(currentColor, color-mix(in oklab, currentColor 65%, black));
     transform: scaleY(0.15);
     animation: wave 900ms ease-in-out infinite alternate;
   }
@@ -117,6 +248,17 @@ button:not(:disabled) {
 .shake { animation: shake 500ms ease-in-out 3; }
 @keyframes shake { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
 
+/* The listening button breathes; the hero phone leans towards the pointer. */
+.halo { animation: halo 2.8s ease-out infinite; }
+.halo + .halo { animation-delay: 1.4s; }
+@keyframes halo { from { transform: scale(0.8); opacity: 0.55; } to { transform: scale(1.35); opacity: 0; } }
+.tilt {
+  transform: perspective(70rem) rotateX(calc(var(--ry, 0) * -5deg + 3deg)) rotateY(calc(var(--rx, 0) * 9deg - 11deg));
+  transition: transform 400ms ease-out;
+}
+.rise { animation: rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes rise { from { opacity: 0; translate: 0 3rem; } }
+
 /* A framed phone hides its scrollbars, and shrinks slightly on short laptop screens so nothing is cut off. */
 @media (min-width: 1024px) {
   .device * { scrollbar-width: none; }
@@ -137,3 +279,9 @@ button:not(:disabled) {
 @keyframes signal { from { left: 0; } }
 .signal-back { left: 0; animation-name: signal-back; }
 @keyframes signal-back { from { left: calc(100% - 1.75rem); } }
+.wire {
+  background: currentColor;
+  box-shadow: 0 0 1.4rem 0.1rem color-mix(in oklab, currentColor 55%, transparent);
+}
+.takeover { animation: takeover 380ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes takeover { from { opacity: 0; transform: scale(1.06); } }

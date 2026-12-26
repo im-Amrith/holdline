@@ -14,7 +14,7 @@ export default function ProtectedPage() {
   const warned = !!token && !!view?.activeWarningId;
   const family = view?.guardianName ?? "someone you trust";
   return (
-    <Stage label="Your phone" alert={warned}
+    <Stage label="Your phone"
       title={warned ? "A scam warning is on" : "Someone calling about money?"}
       text={warned ? `Payments to anyone new will wait for now. Talk to ${family} before you send anything.` : "Keep Holdline open and put the call on speaker. It listens for scam tricks, and pauses risky payments afterwards."}>
       {token ? (

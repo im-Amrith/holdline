@@ -18,7 +18,7 @@ export default function FamilyPage() {
   const waiting = !!token && !!view?.payments.some((p) => p.status === "held");
   const warned = !!token && !!view?.activeWarningId;
   return (
-    <Stage label="Your phone" alert={waiting || warned}
+    <Stage label="Your phone"
       title={waiting ? `Call ${who} before you decide` : warned ? `${who} may need a call` : "You are their second pair of eyes"}
       text={waiting ? "Ask who told them to pay. If it was someone on the phone, block it." : "When a payment looks risky, it waits here for your answer. You see why it was paused, never what was said."}>
       {token ? (

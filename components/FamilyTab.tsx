@@ -38,7 +38,7 @@ export function FamilyTab({ token, view }: { token: string; view: CircleView }) 
               <p>On their phone, open Holdline, choose &quot;I&apos;m the family member&quot; and type:</p>
               <p className="text-4xl font-bold tracking-wider">{pair.code.slice(0, 4)} {pair.code.slice(4)}</p>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={pair.qr} alt="QR code that opens the same link" className="size-48 border-2 border-line" />
+              <img src={pair.qr} alt="QR code that opens the same link" className="card size-48 p-2" />
               <p className="text-base text-soft">Works once, until {clock(pair.expiresAt)}.</p>
             </div>
           ) : (
