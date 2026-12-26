@@ -76,14 +76,53 @@ button:not(:disabled) {
 @keyframes boom-drop {
   from { transform: rotate(-60deg); }
 }
-/* /demo only: on a short laptop screen, shrink the phones instead of cutting them off. */
-.phone-screen * {
-  scrollbar-width: none;
-}
-@media (max-height: 900px) and (min-width: 1024px) {
-  .phone-screen {
-    zoom: 0.8;
+/* Motion that shows something happening: a voice, a new line, money moving, risk growing. */
+@utility wave {
+  display: flex;
+  height: 3.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  & > i {
+    flex: 1;
+    height: 100%;
+    border-radius: 0.2rem;
+    background: currentColor;
+    transform: scaleY(0.15);
+    animation: wave 900ms ease-in-out infinite alternate;
   }
+  & > i:nth-child(3n) { animation-duration: 620ms; }
+  & > i:nth-child(4n + 1) { animation-duration: 760ms; animation-delay: -300ms; }
+  & > i:nth-child(5n + 2) { animation-duration: 1100ms; animation-delay: -500ms; }
+  /* Microphone: the bars follow the real loudness. */
+  &[data-live="true"] > i {
+    animation: none;
+    transform: scaleY(calc(0.1 + 0.6 * var(--loud, 0)));
+    transition: transform 120ms linear;
+  }
+  &[data-live="true"] > i:nth-child(3n) { transform: scaleY(calc(0.1 + 0.9 * var(--loud, 0))); }
+  &[data-live="true"] > i:nth-child(4n + 1) { transform: scaleY(calc(0.1 + 0.35 * var(--loud, 0))); }
+}
+@keyframes wave { to { transform: scaleY(0.95); } }
+
+.pop { animation: pop 320ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes pop { from { opacity: 0; transform: translateY(0.75rem); } }
+.scene { animation: scene 350ms ease-out both; }
+@keyframes scene { from { opacity: 0; transform: translateX(1.5rem); } }
+.grow-in { transform-origin: left; animation: grow-in 900ms 200ms cubic-bezier(0.2, 0.8, 0.3, 1) both; }
+@keyframes grow-in { from { transform: scaleX(0); } }
+.press { animation: press 500ms 1700ms ease-in-out 2 alternate both; }
+@keyframes press { to { transform: scale(0.94); } }
+.traveller { left: calc(100% - 1.25rem); animation: travel 1100ms ease-in-out both; }
+@keyframes travel { from { left: 0; } }
+.shake { animation: shake 500ms ease-in-out 3; }
+@keyframes shake { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
+
+/* A framed phone hides its scrollbars, and shrinks slightly on short laptop screens so nothing is cut off. */
+@media (min-width: 1024px) {
+  .device * { scrollbar-width: none; }
+}
+@media (min-width: 1024px) and (max-height: 780px) {
+  .device-screen > * { zoom: 0.88; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
@@ -92,3 +131,9 @@ button:not(:disabled) {
     scroll-behavior: auto !important;
   }
 }
+
+/* /demo: the marker that runs along the line between the two phones. */
+.signal { left: calc(100% - 1.75rem); animation: signal 1200ms ease-in-out both; }
+@keyframes signal { from { left: 0; } }
+.signal-back { left: 0; animation-name: signal-back; }
+@keyframes signal-back { from { left: calc(100% - 1.75rem); } }

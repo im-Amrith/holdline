@@ -14,7 +14,24 @@ const SAMPLE_CALL = [
   "Transfer the money to a safe account and it will be returned.",
   "Send 1,500 rupees first. Write family in the note.",
 ];
-const LINE_MS = 3200;
+const MIN_LINE_MS = 2800;
+const MAX_LINE_MS = 7000;
+
+const wait = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
+
+/** Read a line aloud with the browser's own voice. Resolves when done, or soon after if there is no voice. */
+function speak(text: string): Promise<unknown> {
+  if (typeof speechSynthesis === "undefined") return wait(MIN_LINE_MS);
+  const spoken = new Promise<void>((ok) => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.voice = speechSynthesis.getVoices().find((v) => v.lang === "en-IN") ?? null;
+    u.lang = "en-IN";
+    u.onend = u.onerror = () => ok();
+    speechSynthesis.speak(u);
+  });
+  return Promise.all([wait(MIN_LINE_MS), Promise.race([spoken, wait(MAX_LINE_MS)])]);
+}
+
 /** With no new rule hit, still ask the server every few clips: the AI may notice what rules miss. */
 const RECHECK_EVERY = 3;
 
@@ -27,6 +44,8 @@ export function useCallGuard(token: string, onWarning: () => void) {
   const current = useRef(state);
   const sinceCheck = useRef(0);
   const stopRef = useRef<(() => void) | null>(null);
+  /** The sound bars. Updated directly so 10 readings a second don't re-render the page. */
+  const meter = useRef<HTMLDivElement>(null);
   /** Goes up on every start and stop, so late answers from an old call are dropped. */
   const run = useRef(0);
 
@@ -74,18 +93,16 @@ export function useCallGuard(token: string, onWarning: () => void) {
   );
 
   const playSample = useCallback(() => {
-    begin("sample");
-    let i = 0;
-    const say = () => {
-      void hear(SAMPLE_CALL[i++]!);
-      if (i === SAMPLE_CALL.length) {
-        clearInterval(timer);
-        setMode("idle");
+    const id = begin("sample");
+    stopRef.current = () => typeof speechSynthesis !== "undefined" && speechSynthesis.cancel();
+    void (async () => {
+      for (const line of SAMPLE_CALL) {
+        void hear(line);
+        await speak(line);
+        if (id !== run.current) return;
       }
-    };
-    const timer = setInterval(say, LINE_MS);
-    stopRef.current = () => clearInterval(timer);
-    say();
+      setMode("idle");
+    })();
   }, [begin, hear]);
 
   const startMic = useCallback(async () => {
@@ -102,7 +119,7 @@ export function useCallGuard(token: string, onWarning: () => void) {
         } catch (e) {
           if (id === run.current) setError(messageOf(e));
         }
-      });
+      }, (loudness) => meter.current?.style.setProperty("--loud", loudness.toFixed(2)));
       if (id !== run.current) end();
       else stopRef.current = end;
     } catch {
@@ -112,5 +129,5 @@ export function useCallGuard(token: string, onWarning: () => void) {
     }
   }, [begin, hear, stop, token]);
 
-  return { state, mode, reply, error, playSample, startMic, stop };
+  return { state, mode, reply, error, meter, playSample, startMic, stop };
 }

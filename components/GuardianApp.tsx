@@ -3,8 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api, messageOf, useCircle } from "@/lib/client/api";
 import { agoText, HOLD_AT } from "@/lib/risk";
-import type { Payment } from "@/lib/types";
-import { PaymentRow, Problem, rupees, StatusBand } from "./ui";
+import type { CircleView, Payment } from "@/lib/types";
+import { PaymentRow, Problem, RiskBar, rupees, StatusBand } from "./ui";
 
 /** Two short tones. Silent if the browser hasn't allowed sound yet. */
 function chime() {
@@ -26,7 +26,7 @@ function chime() {
 }
 
 /** The family member's phone. */
-export function GuardianApp({ token, onUnknown, notifications = true }: { token: string; onUnknown: () => void; notifications?: boolean }) {
+export function GuardianApp({ token, onUnknown, onView, notifications = true }: { token: string; onUnknown: () => void; onView?: (v: CircleView) => void; notifications?: boolean }) {
   const { view, offline, refresh } = useCircle(token, onUnknown);
   const [error, setError] = useState<string | null>(null);
   const [permission, setPermission] = useState<string>(() => (typeof Notification === "undefined" ? "unsupported" : Notification.permission));
@@ -34,6 +34,7 @@ export function GuardianApp({ token, onUnknown, notifications = true }: { token:
 
   useEffect(() => {
     if (!view) return;
+    onView?.(view);
     const held = view.payments.filter((p) => p.status === "held");
     const fresh = held.filter((p) => !seen.current?.has(p.id));
     seen.current = new Set([...(seen.current ?? []), ...held.map((p) => p.id)]);
@@ -46,7 +47,7 @@ export function GuardianApp({ token, onUnknown, notifications = true }: { token:
         // Android Chrome only allows these from a service worker.
       }
     }
-  }, [view, notifications, permission]);
+  }, [view, onView, notifications, permission]);
 
   if (!view) return <p className="p-5" role="status">{offline ? "Can't reach Holdline. Trying again." : "Opening Holdline"}</p>;
 
@@ -79,7 +80,7 @@ export function GuardianApp({ token, onUnknown, notifications = true }: { token:
         <div aria-live="assertive" className="space-y-5 empty:hidden">
           {held.map((p) => <HoldCard key={p.id} p={p} who={who} fromCall={active?.source !== "message"} act={act} />)}
         </div>
-        {!held.length && <p>If a payment looks risky, it will wait here for you. Keep this page open.</p>}
+        {!held.length && <div><h2 className="text-3xl">Nothing to decide right now</h2><p className="mt-2">If a payment looks risky, it will wait here for you. Keep this page open.</p></div>}
         {notifications && permission === "default" && (
           <button className="btn border-calm bg-white" onClick={async () => setPermission(await Notification.requestPermission())}>Notify me about paused payments</button>
         )}
@@ -109,18 +110,6 @@ export function GuardianApp({ token, onUnknown, notifications = true }: { token:
   );
 }
 
-function RiskBar({ label, value, tone }: { label: string; value: number; tone: string }) {
-  return (
-    <div>
-      <p className="flex items-end justify-between gap-3 leading-tight"><span>{label}</span><strong className="text-3xl leading-none">{value}</strong></p>
-      <div className="relative mt-1 h-4 bg-mist">
-        <div className={`h-full ${tone}`} style={{ width: `${value}%` }} />
-        <div className="absolute -top-1 -bottom-1 w-1 bg-ink" style={{ left: `${HOLD_AT}%` }} />
-      </div>
-    </div>
-  );
-}
-
 function HoldCard({ p, who, fromCall, act }: { p: Payment; who: string; fromCall: boolean; act: (a: "approve" | "block", id: string) => Promise<void> }) {
   const [sure, setSure] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -131,7 +120,7 @@ function HoldCard({ p, who, fromCall, act }: { p: Payment; who: string; fromCall
   };
   const warned = p.risk !== p.riskWithoutWarning;
   return (
-    <article className="space-y-4 rounded-xl border-4 border-ink bg-white p-4">
+    <article className="pop space-y-4 rounded-xl border-4 border-ink bg-white p-4">
       <div>
         <h2 className="text-4xl">{rupees(p.amount)}</h2>
         <p className="text-xl break-words">to <strong>{p.payee}</strong> <span className="text-base text-soft">{p.upiId}</span></p>

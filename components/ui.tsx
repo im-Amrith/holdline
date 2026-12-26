@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import type { Level } from "@/lib/detect";
+import { HOLD_AT } from "@/lib/risk";
 import type { Payment } from "@/lib/types";
 import { StateIcon } from "./icons";
 
@@ -13,7 +14,7 @@ export const TONE: Record<Level, string> = { low: "bg-calm text-white", medium: 
 /** The band at the top of both phones: one glance says how things stand. */
 export function StatusBand({ level, title, detail }: { level: Level; title: string; detail?: string }) {
   return (
-    <header role="status" className={`flex items-center gap-3 px-4 py-3 ${TONE[level]}`}>
+    <header role="status" className={`transition-colors duration-500 flex items-center gap-3 px-4 py-3 ${TONE[level]}`}>
       <StateIcon level={level} />
       <div>
         <p className="text-xl leading-tight font-bold">{title}</p>
@@ -60,4 +61,16 @@ export function PaymentRow({ p, onOpen }: { p: Payment; onOpen?: () => void }) {
   );
   const cls = "flex min-h-14 w-full items-center justify-between gap-3 py-2 text-left";
   return <li className="border-b border-line">{onOpen ? <button className={cls} onClick={onOpen}>{body}</button> : <div className={cls}>{body}</div>}</li>;
+}
+
+export function RiskBar({ label, value, tone }: { label: string; value: number; tone: string }) {
+  return (
+    <div>
+      <p className="flex items-end justify-between gap-3 leading-tight"><span>{label}</span><strong className="text-3xl leading-none">{value}</strong></p>
+      <div className="relative mt-1 h-4 bg-mist">
+        <div className={`grow-in h-full ${tone}`} style={{ width: `${value}%` }} />
+        <div className="absolute -top-1 -bottom-1 w-1 bg-ink" style={{ left: `${HOLD_AT}%` }} />
+      </div>
+    </div>
+  );
 }

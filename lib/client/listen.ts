@@ -7,9 +7,9 @@ const SILENCE_RMS = 0.01;
 
 /**
  * Records complete 6-second clips by restarting MediaRecorder, so each one is a playable file.
- * Returns a function that stops listening and releases the microphone.
+ * `onLoudness` gets 0 to 1 ten times a second. Returns a function that stops listening and releases the microphone.
  */
-export async function listen(onClip: (clip: File) => void): Promise<() => void> {
+export async function listen(onClip: (clip: File) => void, onLoudness: (level: number) => void): Promise<() => void> {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   const ctx = new AudioContext();
   const analyser = ctx.createAnalyser();
@@ -19,7 +19,9 @@ export async function listen(onClip: (clip: File) => void): Promise<() => void> 
   let peak = 0;
   const meter = setInterval(() => {
     analyser.getFloatTimeDomainData(samples);
-    peak = Math.max(peak, Math.sqrt(samples.reduce((a, x) => a + x * x, 0) / samples.length));
+    const rms = Math.sqrt(samples.reduce((a, x) => a + x * x, 0) / samples.length);
+    peak = Math.max(peak, rms);
+    onLoudness(Math.min(1, rms * 8));
   }, 100);
 
   const type = ["audio/webm;codecs=opus", "audio/mp4"].find((t) => MediaRecorder.isTypeSupported(t));

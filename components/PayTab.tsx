@@ -56,7 +56,7 @@ export function PayTab({ token, view, refresh, examples = [] }: { token: string;
           </label>
         ))}
         <Problem>{error}</Problem>
-        <button className="btn bg-calm text-white" disabled={busy}>{busy ? "Sending" : "Send money"}</button>
+        <button className="btn min-h-16 bg-calm text-white" disabled={busy}>{busy ? "Checking" : "Send money"}</button>
       </form>
       {view.payments.length > 0 && (
         <section>
@@ -106,9 +106,10 @@ function PaymentScreen({ p, token, view, onChange, onClose }: { p: Payment; toke
     <FullScreen tone="bg-calm text-white" label={title}>
       <StateIcon level={p.status === "blocked" ? "high" : "low"} className="size-20" />
       <h2 className="mt-4 text-5xl">{title}</h2>
+      {(gone || p.status === "blocked") && <Barrier from={rupees(p.amount)} to={p.payee} open={gone} />}
       <p className="mt-4 text-2xl">{gone ? `${rupees(p.amount)} went to ${p.payee}.` : `${rupees(p.amount)} did not go to ${p.payee}. Your money is safe.`}</p>
       {gone && <p className="mt-2">Demo wallet. No real money moved.</p>}
-      <button className="btn mt-auto bg-white text-calm" onClick={onClose}>Done</button>
+      <button className="btn mt-auto min-h-16 bg-white text-calm" onClick={onClose}>Done</button>
     </FullScreen>
   );
 }

@@ -16,13 +16,13 @@ It is for older people who get these calls, and for the relatives who worry abou
 
 ## Try it in 60 seconds
 
-1. Run the app and open `/demo`. Both phones are on one screen, linked through the real API.
-2. On Asha's phone, tap **Fill in R Kumar**, then **Send money**. It goes through.
-3. Tap **Reset**. Open **Call** and tap **Play a sample scam call**. Wait for "Hang up now", then tap **I've hung up**.
-4. Open **Pay** and send the same Rs 1,500 to R Kumar. It is paused.
+1. Run the app and open `/demo`. Both phones are linked through the real API, and the guide between them shows what to do next.
+2. On Asha's phone, tap **Fill in R Kumar**, then **Send money**. It goes straight through.
+3. Open **Call** and tap **Play a sample scam call**. When "Hang up now" appears, tap **I've hung up**.
+4. Open **Pay**, tap **Fill in S Mehta** and send the same Rs 1,500. It is paused.
 5. On Meera's phone, compare the two risk numbers and tap **Block**.
 
-Step 3 needs the Reset because someone paid before the warning counts as known. You can skip it and pay S Mehta instead.
+To see the very same payment stopped, tap **Reset** after step 2 and pay R Kumar in step 4. Without the reset he counts as someone already paid.
 
 To use two real phones, open `/app` on one and `/family` on the other, and link them with the code in the **Family** tab.
 

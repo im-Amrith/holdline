@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import type { CircleView } from "@/lib/types";
 import { useCircle } from "@/lib/client/api";
 import { agoText } from "@/lib/risk";
 import { CallTab } from "./CallTab";
@@ -18,9 +19,12 @@ const TABS: { id: TabId; label: string }[] = [
 ];
 
 /** The protected person's phone. Fills its parent, so /app and /demo share it. */
-export function ProtectedApp({ token, onUnknown, examples, startTab = "call" }: { token: string; onUnknown: () => void; examples?: Example[]; startTab?: TabId }) {
+export function ProtectedApp({ token, onUnknown, onView, examples, startTab = "call" }: { token: string; onUnknown: () => void; onView?: (v: CircleView) => void; examples?: Example[]; startTab?: TabId }) {
   const { view, offline, refresh } = useCircle(token, onUnknown);
   const [tab, setTab] = useState<TabId>(startTab);
+  useEffect(() => {
+    if (view) onView?.(view);
+  }, [view, onView]);
   if (!view) return <p className="p-5" role="status">{offline ? "Can't reach Holdline. Trying again." : "Opening Holdline"}</p>;
 
   const active = view.warnings.find((w) => w.id === view.activeWarningId);
@@ -31,7 +35,7 @@ export function ProtectedApp({ token, onUnknown, examples, startTab = "call" }: 
       ) : (
         <StatusBand level="low" title="No scam warnings" />
       )}
-      <main className="min-h-0 flex-1 overflow-y-auto p-4 pb-8" key={tab}>
+      <main className="min-h-0 flex-1 overflow-y-auto p-4 pb-5" key={tab}>
         {offline && <Problem>Can&apos;t reach Holdline. Trying again.</Problem>}
         {tab === "call" && <CallTab token={token} aiEnabled={view.aiEnabled} guardianName={view.guardianName} refresh={refresh} />}
         {tab === "check" && <CheckTab token={token} refresh={refresh} />}

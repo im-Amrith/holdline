@@ -23,6 +23,8 @@ export interface CheckReply {
   hidden: string | null;
   aiNote: string | null;
   warningId: string | null;
+  /** The one-line warning. Only sent for yes/no answers. */
+  warning?: string | null;
 }
 
 export async function api<T>(path: string, token: string | null, body?: unknown): Promise<T> {
