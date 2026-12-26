@@ -63,9 +63,16 @@ The warning catches 6 more scams, and it also pauses 5 more genuine payments. Af
 
 The two missed scams went to UPI IDs the person had already paid: a second payment to the same scammer, and a son's hijacked account.
 
-**Messages:** rules only, on 84 labelled messages with 50 scams: 47 caught, 3 missed, 2 false alarms (95.9% precision, 94.0% recall). The rules plus Groq have not been measured yet.
+**Messages:** 84 labelled messages, 50 of them scams.
 
-We wrote these cases ourselves, and the rules were developed alongside many of the messages. This checks that the logic does what we intend. It is not real-world accuracy.
+| | Scams caught | False alarms | Precision | Recall |
+|---|---|---|---|---|
+| Rules only | 47 of 50 | 2 of 34 | 95.9% | 94.0% |
+| Rules + Groq | 50 of 50 | 3 of 34 | 94.3% | 100.0% |
+
+The AI check caught the 3 scams the rules missed and cleared one of their false alarms, but added two new ones: a genuine one-time password text and a casual "pay whenever" message. gpt-oss-120b gave 45 of the answers and the smaller gpt-oss-20b gave 39, because the app switches models when the first is busy. This is one run, and AI answers can vary.
+
+We wrote these cases ourselves, and the rules were developed alongside many of the messages. This checks that the logic does what we intend. It is not real-world accuracy, and catching all 50 here does not mean it catches every scam.
 
 ## Privacy
 
@@ -82,9 +89,10 @@ We wrote these cases ourselves, and the rules were developed alongside many of t
 - A scammer could coach someone to link a "family member" or start again with a new setup. Once a guardian is linked, the protected person can't replace them.
 - Clearing the browser's data unlinks a device. There is no recovery.
 - The guardian must keep the page open to be alerted.
+- Our Groq key allows 100 AI checks a day per model. After that the app uses the rules alone and says so.
 - Data is one JSON file in one process. On Render's free plan it is lost on every restart.
 
-Next: measure the AI check, reduce holds on small everyday payments, and test it with older people and their families.
+Next: reduce holds on small everyday payments, and test it with older people and their families.
 
 ## Run it
 
@@ -105,7 +113,7 @@ npm run eval
 
 Deploy as one Node web service on Render with `render.yaml`. It won't work on serverless hosts, because the store needs one running process.
 
-Built with Next.js, React, TypeScript, Tailwind CSS, Vitest and Groq (gpt-oss-120b and Whisper).
+Built with Next.js, React, TypeScript, Tailwind CSS, Vitest and Groq (gpt-oss-120b, gpt-oss-20b and Whisper).
 
 ## Built before, new, and AI help
 

@@ -1,0 +1,422 @@
+{
+ "feae80e2ad17c02c": {
+  "score": 56,
+  "level": "medium",
+  "model": "openai/gpt-oss-120b"
+ },
+ "d68da5a2a6d355fd": {
+  "score": 18,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "4e772d33a7b4c408": {
+  "score": 76,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "735fbaaa5a9dfe0d": {
+  "score": 65,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "aa5810b50660900d": {
+  "score": 81,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "9c5f9ddf532d5f65": {
+  "score": 27,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "d1bf2082eb5afb67": {
+  "score": 75,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "b0953b20cf3ddac4": {
+  "score": 64,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "8ee7d2c0b47aded8": {
+  "score": 63,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "a44187c225164c9a": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "bcdb31e63131a233": {
+  "score": 66,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "9bf241ea757a0e96": {
+  "score": 58,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "451d21cc992b4f4e": {
+  "score": 65,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "7ededaad845c79af": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "3021ca8503aa6184": {
+  "score": 76,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "91b3e0f5e62b6eb9": {
+  "score": 74,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "22b7fc1ed4c0156e": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "e4869c3c6e6121b8": {
+  "score": 64,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "c4658540740bc64b": {
+  "score": 3,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "b1efa9b472e64a6e": {
+  "score": 51,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "1d9c3ec900429063": {
+  "score": 78,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "4d85479bf241492b": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "f87e07045d312fe0": {
+  "score": 89,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "18515ca559438ecb": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "59a909e5c67b4865": {
+  "score": 45,
+  "level": "medium",
+  "model": "openai/gpt-oss-120b"
+ },
+ "4eaf710025394a20": {
+  "score": 64,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "2007ea236aea7be7": {
+  "score": 52,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "b1883f46f61c633a": {
+  "score": 36,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "dbcb32858ed7ccfc": {
+  "score": 3,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "0bdeba02241dd80a": {
+  "score": 64,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "ab50105edf444bc5": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "a74a942f44f1499a": {
+  "score": 40,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "b39366e00141f6c5": {
+  "score": 24,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "664743a3851bbd95": {
+  "score": 60,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "4e0c0403f54343f3": {
+  "score": 3,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "fe060e7188df6225": {
+  "score": 60,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "d4a80a25415f517e": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "5eca1d57c5167b28": {
+  "score": 24,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "ab6f61c850b7c614": {
+  "score": 74,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "d3edf616b922eae2": {
+  "score": 60,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "9800f2071684377d": {
+  "score": 60,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "a9b561d28068ee9a": {
+  "score": 56,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "650d4408508d80aa": {
+  "score": 61,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "890a66955bfc7814": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "72002d24b54101c6": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "f83d226a02a26dd4": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "22f1c9ba469dade6": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "9d162f6a4ed47a4d": {
+  "score": 69,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "1406a8cd94cfc010": {
+  "score": 62,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "012185165b900cf1": {
+  "score": 60,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "b929c4686d6ba7f8": {
+  "score": 3,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "5bd78eaf8a9e8f86": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "6df27cdbed601500": {
+  "score": 90,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "e0b0f1423e82a4cf": {
+  "score": 88,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "b12c5d088ad8e8b5": {
+  "score": 75,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "393d9ea8834abd3d": {
+  "score": 53,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "1a49e367d0f31ad4": {
+  "score": 66,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "a26d8b023cc1af31": {
+  "score": 62,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "8d36d8fba38a967f": {
+  "score": 3,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "546826e42403f199": {
+  "score": 10,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "5593fbea150b2852": {
+  "score": 69,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "f400119e7ff35106": {
+  "score": 12,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "39201ecabaac69c9": {
+  "score": 76,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "99801fb45cc3a647": {
+  "score": 28,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "f7e17d0944377de9": {
+  "score": 63,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "363a5db403734281": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "41fbe911871cdbcc": {
+  "score": 45,
+  "level": "medium",
+  "model": "openai/gpt-oss-120b"
+ },
+ "8703a300bfe5624b": {
+  "score": 51,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "ee6e76c20b26d8e1": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "f066a245b8609823": {
+  "score": 64,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "03b73aae13f52dbd": {
+  "score": 30,
+  "level": "medium",
+  "model": "openai/gpt-oss-120b"
+ },
+ "ee36b27bffeca161": {
+  "score": 62,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "2f3f0a5b7951d194": {
+  "score": 18,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "b9840a4af8f93b23": {
+  "score": 62,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "0420745e725aa1cc": {
+  "score": 89,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "ecdeeb49f9a4cd4d": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "664266ebd8221a85": {
+  "score": 68,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "bd8e721ba4014881": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ },
+ "9a25d518b323fdeb": {
+  "score": 76,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "084574debc1a0f30": {
+  "score": 73,
+  "level": "high",
+  "model": "openai/gpt-oss-20b"
+ },
+ "24914f243a0fcbf6": {
+  "score": 0,
+  "level": "low",
+  "model": "openai/gpt-oss-120b"
+ },
+ "66a13d715c703d65": {
+  "score": 58,
+  "level": "medium",
+  "model": "openai/gpt-oss-20b"
+ },
+ "2f450cf5452751ab": {
+  "score": 79,
+  "level": "high",
+  "model": "openai/gpt-oss-120b"
+ },
+ "af98b58438b79802": {
+  "score": 6,
+  "level": "low",
+  "model": "openai/gpt-oss-20b"
+ }
+}

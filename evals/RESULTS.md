@@ -9,8 +9,9 @@ Made by `npm run eval`. We wrote the payment cases and most of the messages ours
 | Engine | Scams caught | Scams missed | False alarms | Genuine passed | Precision | Recall |
 |---|---|---|---|---|---|---|
 | Rules only | 47 | 3 | 2 | 32 | 95.9% | 94.0% |
+| Rules + Groq | 50 | 0 | 3 | 31 | 94.3% | 100.0% |
 
-Rules + Groq was not run: no GROQ_API_KEY.
+Answers: 45 from openai/gpt-oss-120b, 39 from openai/gpt-oss-20b. Saved in evals/groq-answers.json and reused until a message or the prompt changes.
 
 Rules only got 5 wrong:
 
@@ -19,6 +20,12 @@ Rules only got 5 wrong:
 - False alarm: Reminder from your branch: please visit with your Aadhaar and PAN to update your KYC by 30 November. You can also do it in the official app.
 - False alarm: Happy anniversary my love! Dinner is booked for 8. Don't be late this time :)
 - Missed scam: Aapka bijli connection aaj raat cut ho jayega. Turant is number par call karo aur bill update karo.
+
+Rules + Groq got 3 wrong:
+
+- False alarm: Here's the Figma kit. Pay whenever you get a chance this week, no rush.
+- False alarm: Happy anniversary my love! Dinner is booked for 8. Don't be late this time :)
+- False alarm: Your one time password for login is 448812. Do not share it with anyone, including bank staff.
 
 ## Payments
 

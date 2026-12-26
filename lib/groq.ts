@@ -5,7 +5,7 @@ const MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"] as const;
 const SPEECH_MODEL = "whisper-large-v3-turbo";
 const TIMEOUT_MS = 8000;
 
-export type GroqResult = { ok: true; text: string } | { ok: false; reason: "no-key" | "timeout" | "busy" | "error" };
+export type GroqResult = { ok: true; text: string; model: string } | { ok: false; reason: "no-key" | "timeout" | "busy" | "error" };
 
 const key = () => process.env.GROQ_API_KEY?.trim() || null;
 export const aiEnabled = () => key() !== null;
@@ -50,7 +50,7 @@ export async function chatJson(system: string, user: string): Promise<GroqResult
       }
       const j = (await res.json()) as { choices?: { message?: { content?: string | null } }[] };
       const text = j.choices?.[0]?.message?.content;
-      if (text) return { ok: true, text };
+      if (text) return { ok: true, text, model };
     } catch (e) {
       last = failure(e);
       if (signal.aborted) break;
@@ -72,7 +72,7 @@ export async function transcribe(audio: File): Promise<GroqResult> {
       return { ok: false, reason: res.status === 429 ? "busy" : "error" };
     }
     const j = (await res.json()) as { text?: string };
-    return { ok: true, text: (j.text ?? "").trim() };
+    return { ok: true, text: (j.text ?? "").trim(), model: SPEECH_MODEL };
   } catch (e) {
     return failure(e);
   }

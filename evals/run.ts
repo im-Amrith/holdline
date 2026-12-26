@@ -1,7 +1,8 @@
 // npm run eval: prints the results and writes evals/RESULTS.md. Every number in the README is from here.
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { checkText } from "../lib/check";
-import { scoreRules } from "../lib/detect";
+import { scoreRules, SYSTEM_PROMPT } from "../lib/detect";
 import { aiEnabled } from "../lib/groq";
 import { screenPayment } from "../lib/risk";
 import type { Payment, Warning } from "../lib/types";
@@ -29,33 +30,46 @@ function misses(name: string, messages: Message[], flagged: boolean[]) {
   for (const m of wrong) say(`- ${m.scam ? "Missed scam" : "False alarm"}: ${m.text.slice(0, 150).replace(/\s+/g, " ")}${m.text.length > 150 ? "..." : ""}`);
 }
 
+/** Groq's free plan allows 100 requests a day per model, so each answer is saved as it arrives. No message text is saved. */
+const SAVED = "evals/groq-answers.json";
+/** One request every 4 s stays under the free plan's 8,000 tokens a minute. */
+const PACE_MS = 4000;
+
+async function askGroq(messages: Message[]) {
+  const saved: Record<string, { score: number; level: string; model: string }> = existsSync(SAVED) ? JSON.parse(readFileSync(SAVED, "utf8")) : {};
+  const count = new Map<string, number>();
+  const flagged: boolean[] = [];
+  for (const m of messages) {
+    const key = createHash("sha256").update(`${SYSTEM_PROMPT}\n${scoreRules(m.text).score}\n${m.text}`).digest("hex").slice(0, 16);
+    if (!saved[key] && aiEnabled()) {
+      const pace = new Promise((ok) => setTimeout(ok, PACE_MS));
+      const { verdict, model } = await checkText(m.text);
+      if (model) {
+        saved[key] = { score: verdict.score, level: verdict.level, model };
+        writeFileSync(SAVED, JSON.stringify(saved, null, 1) + "\n");
+      }
+      await pace;
+    }
+    const r = saved[key] ?? { level: scoreRules(m.text).level, model: "rules only, Groq gave no answer" };
+    count.set(r.model, (count.get(r.model) ?? 0) + 1);
+    flagged.push(r.level !== "low");
+  }
+  return { flagged, summary: [...count].map(([k, n]) => `${n} from ${k}`).join(", ") };
+}
+
 async function messageEval() {
   const messages: Message[] = ["scam", "scam_holdout", "secondlook"].flatMap((f) => load(`data/${f}.json`));
   say(`## Messages\n\n${messages.length} labelled messages, ${messages.filter((m) => m.scam).length} scams. Flagged means medium or high.\n`);
   const rules = messages.map((m) => scoreRules(m.text).level !== "low");
-  let ai: boolean[] | null = null;
-  let answered = 0;
-  if (aiEnabled()) {
-    ai = [];
-    for (const m of messages) {
-      let r = await checkText(m.text);
-      for (let i = 0; i < 3 && r.aiNote; i++) {
-        await new Promise((ok) => setTimeout(ok, 15_000)); // free-tier token limit
-        r = await checkText(m.text);
-      }
-      if (!r.aiNote) answered++;
-      ai.push(r.verdict.level !== "low");
-      await new Promise((ok) => setTimeout(ok, 2500));
-    }
-  }
+  const ai = aiEnabled() || existsSync(SAVED) ? await askGroq(messages) : null;
   say("| Engine | Scams caught | Scams missed | False alarms | Genuine passed | Precision | Recall |\n|---|---|---|---|---|---|---|");
   report("Rules only", messages, rules);
   if (ai) {
-    report("Rules + Groq", messages, ai);
-    say(`\nGroq answered ${answered} of ${messages.length}; the rest used rules only.`);
+    report("Rules + Groq", messages, ai.flagged);
+    say(`\nAnswers: ${ai.summary}. Saved in evals/groq-answers.json and reused until a message or the prompt changes.`);
   } else say("\nRules + Groq was not run: no GROQ_API_KEY.");
   misses("Rules only", messages, rules);
-  if (ai) misses("Rules + Groq", messages, ai);
+  if (ai) misses("Rules + Groq", messages, ai.flagged);
 }
 
 function paymentEval() {
