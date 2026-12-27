@@ -43,7 +43,7 @@ export default function Home() {
               <li>Clear a scam warning</li>
               <li>Undo a pause made by the built-in rules</li>
             </ul>
-            <p className="mt-4 text-xl font-bold text-caution">Only a person can let the money go.</p>
+            <p className="mt-4 text-xl font-bold text-caution">Only a person can release a paused payment.</p>
           </div>
         </div>
         <p className="mt-10 max-w-2xl text-xl text-fog">Family sees why a payment was paused, never what was said on the call. Payments here are simulated, so no real money moves.</p>
