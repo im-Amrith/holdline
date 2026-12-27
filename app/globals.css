@@ -245,6 +245,7 @@ button:not(:disabled) {
 @keyframes press { to { transform: scale(0.94); } }
 .traveller { left: calc(100% - 1.25rem); animation: travel 1100ms ease-in-out both; }
 @keyframes travel { from { left: 0; } }
+.tapped { outline: 4px solid #ffc81e; outline-offset: 3px; transform: scale(0.95); }
 .shake { animation: shake 500ms ease-in-out 3; }
 @keyframes shake { 25% { transform: rotate(-9deg); } 75% { transform: rotate(9deg); } }
 

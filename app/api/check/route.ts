@@ -28,7 +28,7 @@ export const POST = route(async (req) => {
   if (text.length > MAX_CHARS) throw new AppError(400, "That message is too long. Please paste up to 8,000 characters.");
   if (aiEnabled()) limitAi(req);
 
-  const { verdict: v, hidden, aiNote } = await checkText(text);
+  const { verdict: v, hidden, aiNote } = await checkText(text, body.lang === "hi" ? "Hindi" : undefined);
   const w = v.level === "low" ? null : mutate(() => addWarning(circle, v, source, Date.now()));
   return {
     score: v.score,

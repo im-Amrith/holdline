@@ -1,8 +1,9 @@
 // What each person may do in a circle. No I/O; the clock and random values are passed in or local.
 import { createHash, randomBytes, randomInt, randomUUID } from "node:crypto";
 import type { Level, SignalId } from "./detect";
+import { newReport } from "./agent";
 import { AppError } from "./errors";
-import { releaseTime, screenPayment, strongestWarning, type PaymentAttempt } from "./risk";
+import { isTrusted, releaseTime, screenPayment, strongestWarning, type PaymentAttempt } from "./risk";
 import type { Circle, CircleView, Payment, Role, Warning, WarningSource } from "./types";
 
 const PAIR_TTL = 10 * 60_000;
@@ -73,13 +74,16 @@ export function addWarning(c: Circle, v: { score: number; level: Level; signals:
 
 export function pay(c: Circle, role: Role, attempt: PaymentAttempt, now: number): Payment {
   requireRole(role, "protected", "Only the protected person can make a payment.");
-  const { hold, ...screening } = screenPayment(attempt, c.payments, c.warnings, now);
+  const { hold, ...screening } = screenPayment(attempt, c.payments, c.warnings, now, c.trusted);
+  // Everyday payments skip the agent. Anything else waits while it looks.
+  const check = hold || (strongestWarning(c.warnings, now) !== null && !isTrusted(attempt, c.trusted));
   const p: Payment = {
     id: randomUUID(),
     ...attempt,
     createdAt: now,
-    status: hold ? "held" : "sent",
+    status: hold ? "held" : check ? "asking" : "sent",
     ...screening,
+    ...(check ? { agent: newReport(hold) } : {}),
     ...(hold ? { releaseAt: releaseTime(now, !!c.guardianTokenHash) } : {}),
   };
   c.payments = [p, ...c.payments].slice(0, MAX_PAYMENTS);
@@ -93,11 +97,30 @@ export function decide(c: Circle, role: Role, action: Decision, paymentId: strin
   else requireRole(role, "protected", "Only the protected person can cancel or release a payment.");
   const p = c.payments.find((x) => x.id === paymentId);
   if (!p) throw new AppError(404, "Payment not found.");
-  if (p.status !== "held") throw new AppError(409, `This payment was already ${p.status}.`);
+  const open = p.status === "held" || (p.status === "asking" && action === "cancel");
+  if (!open) throw new AppError(409, p.status === "asking" ? "Please answer the question first." : `This payment was already ${p.status}.`);
   if (action === "release" && now < (p.releaseAt ?? Infinity)) throw new AppError(409, "This payment can't be released yet.");
   p.status = ({ approve: "approved", block: "blocked", cancel: "cancelled", release: "sent" } as const)[action];
   p.decidedAt = now;
   return p;
+}
+
+const MAX_TRUSTED = 50;
+export const MAX_TRUST_LIMIT = 10_000;
+
+/** Family only: a scammer on the phone could coach the protected person into this. Only for a payment family just approved. */
+export function trustPayee(c: Circle, role: Role, paymentId: string, limit: number): void {
+  requireRole(role, "guardian", "Only the family member can trust a payee.");
+  const p = c.payments.find((x) => x.id === paymentId);
+  if (p?.status !== "approved") throw new AppError(409, "You can only trust someone after approving a payment to them.");
+  if (!Number.isFinite(limit) || limit < 1 || limit > MAX_TRUST_LIMIT) throw new AppError(400, "Please choose a limit between Rs 1 and Rs 10,000.");
+  const upiId = p.upiId.toLowerCase();
+  c.trusted = [{ upiId, payee: p.payee, limit: Math.floor(limit) }, ...(c.trusted ?? []).filter((x) => x.upiId !== upiId)].slice(0, MAX_TRUSTED);
+}
+
+export function untrustPayee(c: Circle, role: Role, upiId: string): void {
+  requireRole(role, "guardian", "Only the family member can change this.");
+  c.trusted = (c.trusted ?? []).filter((x) => x.upiId !== upiId.toLowerCase());
 }
 
 export function clearWarning(c: Circle, role: Role, warningId: string): void {
@@ -117,6 +140,7 @@ export function viewFor(c: Circle, role: Role, now: number, aiEnabled: boolean):
     guardianName: c.guardianName ?? null,
     activeWarningId: active?.id ?? null,
     warnings: role === "device" ? (active ? [active] : []) : c.warnings,
+    trusted: role === "guardian" ? (c.trusted ?? []) : [],
     // The guardian sees payments Holdline paused, not everyday spending.
     payments: role === "protected" ? c.payments : role === "guardian" ? c.payments.filter((p) => p.releaseAt !== undefined) : [],
   };

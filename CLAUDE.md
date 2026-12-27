@@ -2,9 +2,8 @@
 
 **The scam warning that follows the money.** Holdline hears or reads a scam as it happens, carries that warning into the next payment, holds the payment, and asks a family member to approve or block it.
 
-Hackathon: Dev Winter of Creativity (Devpost). **Hard deadline: 27 Dec 2026, 03:30 IST. Code freeze: 01:30 IST.** Run `date` before each phase. Judged on Presentation, Problem Solving and Creativity.
 
-Read `docs/SPEC.md` before writing code. `docs/SUBMISSION.md` covers the video and Devpost text.
+Read `docs/SPEC.md` before writing code.
 
 ## The one thing that must work
 1. A scam call or message is detected and a warning is stored for that person.
@@ -15,11 +14,13 @@ Read `docs/SPEC.md` before writing code. `docs/SUBMISSION.md` covers the video a
 If time runs short, protect this flow and cut everything else.
 
 ## Rules
-- **No PayPal, no Firebase, no other hackathon's name or branding** anywhere in the UI. History is disclosed only in the README and Devpost text.
+- Earlier work is disclosed in the README and Devpost text. Keep that accurate.
 - Payments are UPI/bank style in Rs. Moving money is **simulated**, and the pay screen says so. Everything else must really work on whatever the user types or says.
 - Only external service: **Groq**, key in `.env.local` as `GROQ_API_KEY`, server-side only. Never print, log or commit it. The whole app must still work with no key (rules only, listening by mic disabled with a clear reason).
 - Never store or share message text, transcripts or audio. A warning holds only: time, score, source, signal ids and labels.
 - Run `redact()` on text before any LLM call.
+- The Guardian Agent may only add caution. Never give it a tool that approves, releases or clears.
+- Every visible string needs a Hindi entry in `lib/i18n.ts`.
 - Do not invent numbers, users, testimonials or accuracy claims. Every number in the README comes from a script in this repo.
 - Do not copy code from PhishShield_Extension (mostly another author's work, no licence file).
 - Old repos are read-only references in `_reference/` (gitignored). Never push to them.

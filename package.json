@@ -13,7 +13,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "eval": "tsx evals/run.ts"
+    "eval": "tsx evals/run.ts",
+    "eval:agent": "tsx evals/run.ts --agent"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "^6.0.0",

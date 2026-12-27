@@ -14,7 +14,32 @@ export interface Warning {
   signals: { id: SignalId; label: string }[];
 }
 
-export type PaymentStatus = "sent" | "held" | "approved" | "blocked" | "cancelled";
+/** `asking`: not sent yet, the agent is waiting for the sender to answer one question. */
+export type PaymentStatus = "asking" | "sent" | "held" | "approved" | "blocked" | "cancelled";
+
+/** The same words in both languages, so each phone can show its own. */
+export interface Bi {
+  en: string;
+  hi: string;
+}
+
+export type QuestionId = "told_to_pay" | "know_them" | "checked_voice" | "asked_secret";
+export type Answer = "yes" | "no" | "unsure";
+
+export interface AgentReport {
+  /** "ai": the model chose what to check and do. "rules": the built-in steps ran instead. */
+  engine: "ai" | "rules";
+  /** Model requests used so far for this payment. */
+  calls: number;
+  running: boolean;
+  /** The rules paused this payment by themselves. The agent can never undo that. */
+  rulesHold: boolean;
+  steps: { at: number; text: Bi }[];
+  question?: { id: QuestionId; answer?: Answer };
+  /** For family: at most two sentences, plus one thing to ask. */
+  briefing?: Bi;
+  askThem?: Bi;
+}
 
 export interface Payment {
   id: string;
@@ -32,6 +57,14 @@ export interface Payment {
   reasons: string[];
   /** Set only on payments that were held: when the sender may release it alone. */
   releaseAt?: number;
+  agent?: AgentReport;
+}
+
+/** Family said payments to this UPI ID are fine up to a limit, even while a warning is on. */
+export interface Trusted {
+  upiId: string;
+  payee: string;
+  limit: number;
 }
 
 export interface Circle {
@@ -44,6 +77,7 @@ export interface Circle {
   pair?: { code: string; role: "guardian" | "device"; expiresAt: number };
   warnings: Warning[];
   payments: Payment[];
+  trusted?: Trusted[];
 }
 
 /** What GET /api/state returns. No tokens, hashes or pairing codes. */
@@ -57,4 +91,5 @@ export interface CircleView {
   /** Id of the warning currently affecting payments, if any. */
   activeWarningId: string | null;
   payments: Payment[];
+  trusted: Trusted[];
 }

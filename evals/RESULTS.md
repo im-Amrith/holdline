@@ -1,6 +1,6 @@
 # Eval results
 
-Made by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's two earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.
+Made by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's own earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.
 
 ## Messages
 
@@ -35,6 +35,9 @@ Rules + Groq got 3 wrong:
 |---|---|---|
 | No warning | 4 of 12 | 2 of 12 |
 | With a warning | 10 of 12 | 7 of 12 |
+| With a warning and the agent's question | 12 of 12 | 7 of 12 |
+
+The last row assumes people answer truthfully, so it shows the best case. A coached person may not. It used the built-in steps, not the model.
 
 A Rs 1,500 payment to someone new stays on hold for warnings up to 14 hours old.
 

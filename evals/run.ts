@@ -1,13 +1,18 @@
 // npm run eval: prints the results and writes evals/RESULTS.md. Every number in the README is from here.
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { answerQuestion, investigate } from "../lib/agent";
+import { pay } from "../lib/circle";
+import { isRisky } from "../lib/questions";
 import { checkText } from "../lib/check";
 import { scoreRules, SYSTEM_PROMPT } from "../lib/detect";
 import { aiEnabled } from "../lib/groq";
 import { screenPayment } from "../lib/risk";
-import type { Payment, Warning } from "../lib/types";
+import type { Answer, Circle, Payment, Warning } from "../lib/types";
 
 if (existsSync(".env.local")) process.loadEnvFile(".env.local");
+/** `npm run eval:agent` lets the model run the payment cases. About 7 minutes on the free plan. */
+const AGENT_AI = process.argv.includes("--agent") && aiEnabled();
 const load = (f: string) => JSON.parse(readFileSync(`evals/${f}`, "utf8"));
 const out: string[] = [];
 const say = (s = "") => {
@@ -72,7 +77,7 @@ async function messageEval() {
   if (ai) misses("Rules + Groq", messages, ai.flagged);
 }
 
-function paymentEval() {
+async function paymentEval() {
   const data = load("payments.json") as { history: { payee: string; upiId: string; amount: number }[]; cases: Case[] };
   const now = Date.now();
   const DAY = 86_400_000;
@@ -89,6 +94,28 @@ function paymentEval() {
   say("| | Scams held | Genuine payments held |\n|---|---|---|");
   for (const [name, k] of [["No warning", "off"], ["With a warning", "on"]] as const)
     say(`| ${name} | ${scams.filter((r) => r[k].hold).length} of ${scams.length} | ${genuine.filter((r) => r[k].hold).length} of ${genuine.length} |`);
+  // The question step. Assumes the person answers truthfully: a scam victim gives the risky answer, everyone else the calm one.
+  const asked = async (c: Case) => {
+    const h = c.paidBefore ? [...history, paid({ ...c, amount: c.paidBefore }, now - DAY)] : history;
+    const circle: Circle = { id: "c", protectedName: "Asha", guardianName: "Meera", guardianTokenHash: "g", protectedTokenHash: "p", warnings: [{ ...warning, at: Date.now() - 10 * 60_000 }], payments: h.map((x) => ({ ...x })) };
+    const p = pay(circle, "protected", { payee: c.payee, upiId: c.upiId, amount: c.amount, note: c.note }, Date.now());
+    await investigate(circle, p, AGENT_AI, (f) => f());
+    const engine = p.agent!.engine;
+    const id = p.agent!.question!.id;
+    const answer = (["yes", "no"] as Answer[]).find((a) => isRisky(id, a) === c.scam)!;
+    await answerQuestion(circle, p, answer, false, (f) => f());
+    if (AGENT_AI) await new Promise((ok) => setTimeout(ok, 15_000)); // stay under the free plan's tokens a minute
+    return { c, held: p.status === "held", engine, id, briefing: p.agent!.briefing!.en };
+  };
+  const agent = [];
+  for (const c of data.cases) agent.push(await asked(c));
+  const byAi = agent.filter((r) => r.engine === "ai").length;
+  say(`| With a warning and the agent's question | ${agent.filter((r) => r.c.scam && r.held).length} of ${scams.length} | ${agent.filter((r) => !r.c.scam && r.held).length} of ${genuine.length} |`);
+  say(`\nThe last row assumes people answer truthfully, so it shows the best case. A coached person may not. ${byAi ? `The model ran ${byAi} of the ${agent.length} cases; the built-in steps ran the rest.` : "It used the built-in steps, not the model."}`);
+  if (byAi) {
+    say("\n| Payment | Question the model chose | Briefing for family |\n|---|---|---|");
+    for (const r of agent) say(`| ${r.c.about} | ${r.engine === "ai" ? r.id : `${r.id} (built-in)`} | ${r.briefing} |`);
+  }
   const held = (h: number) => screenPayment({ payee: "New person", upiId: "new@upi", amount: 1500, note: "family" }, history, [{ ...warning, at: now - h * 3_600_000 }], now).hold;
   let hours = 0;
   while (held(hours + 0.5)) hours += 0.5;
@@ -98,8 +125,8 @@ function paymentEval() {
   for (const { c, off, on } of rows) say(`| ${c.about} (Rs ${c.amount}) | ${c.scam ? "Scam" : "Genuine"} | ${cell(off)} | ${cell(on)} |`);
 }
 
-say("# Eval results\n\nMade by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's two earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.\n");
-void messageEval().then(() => {
-  paymentEval();
+say("# Eval results\n\nMade by `npm run eval`. The payment cases were written for this project with Claude Code. The messages come from the author's own earlier projects, where rules were developed alongside many of them. Treat this as a check that the logic does what is intended, not as real-world accuracy.\n");
+void messageEval().then(async () => {
+  await paymentEval();
   writeFileSync("evals/RESULTS.md", out.join("\n") + "\n");
 });

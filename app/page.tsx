@@ -11,7 +11,7 @@ export default function Home() {
           <Logo />
           <h1 className="text-[2.9rem] leading-[1] tracking-tight lg:pt-4 lg:text-[4.2rem]">The scam warning that follows the money</h1>
           <p className="max-w-xl text-lg text-fog lg:text-[1.35rem]">
-            Holdline spots a scam while it happens. If you then try to pay someone, it pauses the payment and asks your family first.
+            Holdline spots a scam while it happens. If you then try to pay someone, it checks, pauses the payment and asks your family first.
           </p>
           <div className="grid gap-3 pt-2 sm:grid-cols-2 lg:max-w-xl">
             <Link href="/app" className="btn min-h-18 bg-caution text-ink">Protect me</Link>
@@ -30,6 +30,21 @@ export default function Home() {
           <Slip title="Payment sent" level="low" risk={25} tone="bg-calm" label="On an ordinary day" />
           <p className="px-4 py-2 text-center text-xl font-bold text-caution lg:max-w-44">Then a scam call comes in</p>
           <Slip title="Payment paused" level="medium" risk={79} tone="bg-stop" label="4 minutes after the call" />
+        </div>
+        <div className="mt-20 grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-4xl tracking-tight">An agent that investigates</h2>
+            <p className="mt-4 text-xl text-fog">After a scam warning, the Guardian Agent checks the call, past payments and the amount. It asks one plain question, then tells your family what it found, in English or Hindi.</p>
+          </div>
+          <div>
+            <h2 className="text-4xl tracking-tight">What AI can&apos;t do</h2>
+            <ul className="mt-4 space-y-2 text-xl text-fog">
+              <li>Approve or release a payment</li>
+              <li>Clear a scam warning</li>
+              <li>Undo a pause made by the built-in rules</li>
+            </ul>
+            <p className="mt-4 text-xl font-bold text-caution">Only a person can let the money go.</p>
+          </div>
         </div>
         <p className="mt-10 max-w-2xl text-xl text-fog">Family sees why a payment was paused, never what was said on the call. Payments here are simulated, so no real money moves.</p>
       </section>

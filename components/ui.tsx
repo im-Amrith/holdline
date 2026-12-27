@@ -5,6 +5,7 @@ import type { Level } from "@/lib/detect";
 import { HOLD_AT } from "@/lib/risk";
 import type { Payment } from "@/lib/types";
 import { StateIcon } from "./icons";
+import { LangSwitch, useLang } from "./lang";
 
 export const rupees = (n: number) => `Rs ${n.toLocaleString("en-IN")}`;
 export const clock = (t: number) => new Date(t).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit" });
@@ -22,6 +23,7 @@ export function StatusBand({ level, title, detail }: { level: Level; title: stri
         <p className="text-xl leading-tight font-bold">{title}</p>
         {detail && <p className="text-base leading-snug">{detail}</p>}
       </div>
+      <LangSwitch />
     </header>
   );
 }
@@ -45,10 +47,11 @@ export function FullScreen({ tone, label, children }: { tone: Level; label: stri
   );
 }
 
-export const STATUS_TEXT: Record<Payment["status"], string> = { sent: "Sent", held: "Paused", approved: "Approved and sent", blocked: "Blocked", cancelled: "Cancelled" };
+export const STATUS_TEXT: Record<Payment["status"], string> = { asking: "Needs your answer", sent: "Sent", held: "Paused", approved: "Approved and sent", blocked: "Blocked", cancelled: "Cancelled" };
 
 export function PaymentRow({ p, onOpen }: { p: Payment; onOpen?: () => void }) {
-  const level: Level = p.status === "held" ? "medium" : p.status === "blocked" ? "high" : "low";
+  const { t } = useLang();
+  const level: Level = p.status === "held" || p.status === "asking" ? "medium" : p.status === "blocked" ? "high" : "low";
   const body = (
     <>
       <Avatar name={p.payee} />
@@ -56,7 +59,7 @@ export function PaymentRow({ p, onOpen }: { p: Payment; onOpen?: () => void }) {
         <span className="block truncate font-bold">{p.payee}</span>
         <span className="flex items-center gap-1.5 text-base">
           <StateIcon level={level} className="size-5 shrink-0" />
-          {STATUS_TEXT[p.status]}, {clock(p.decidedAt ?? p.createdAt)}
+          {t(STATUS_TEXT[p.status])}, {clock(p.decidedAt ?? p.createdAt)}
         </span>
       </span>
       <span className="shrink-0 font-bold">{rupees(p.amount)}</span>
@@ -86,6 +89,7 @@ const GAUGE = { low: "#12926f", medium: "#f0a800", high: "#c91f28" };
 
 /** Scam signs from 0 to 100, drawn as a dial. */
 export function Gauge({ value, level }: { value: number; level: Level }) {
+  const { t } = useLang();
   const arc = "M18 104a82 82 0 0 1 164 0";
   return (
     <div className="relative mx-auto w-full max-w-[13.5rem]">
@@ -93,7 +97,7 @@ export function Gauge({ value, level }: { value: number; level: Level }) {
         <path d={arc} stroke="#d3dfd9" />
         {value > 0 && <path d={arc} pathLength={100} strokeDasharray={`${value} 200`} style={{ stroke: GAUGE[level], transition: "stroke-dasharray 800ms cubic-bezier(.2,.8,.3,1), stroke 500ms" }} />}
       </svg>
-      <p className="absolute inset-x-0 bottom-0 text-center"><strong className="block text-6xl leading-none tabular-nums">{value}</strong><span className="text-base font-bold">Scam signs</span></p>
+      <p className="absolute inset-x-0 bottom-0 text-center"><strong className="block text-6xl leading-none tabular-nums">{value}</strong><span className="text-base font-bold">{t("Scam signs")}</span></p>
     </div>
   );
 }

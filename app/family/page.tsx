@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { GuardianApp } from "@/components/GuardianApp";
+import { LangProvider } from "@/components/lang";
 import { Setup } from "@/components/Setup";
 import { Stage } from "@/components/Stage";
 import { api, useSaved } from "@/lib/client/api";
@@ -22,7 +23,7 @@ export default function FamilyPage() {
       title={waiting ? `Call ${who} before you decide` : warned ? `${who} may need a call` : "You are their second pair of eyes"}
       text={waiting ? "Ask who told them to pay. If it was someone on the phone, block it." : "When a payment looks risky, it waits here for your answer. You see why it was paused, never what was said."}>
       {token ? (
-        <GuardianApp token={token} onUnknown={() => setToken(null)} onView={setView} />
+        <LangProvider phone="guardian"><GuardianApp token={token} onUnknown={() => setToken(null)} onView={setView} /></LangProvider>
       ) : (
         <Setup title="Look out for someone" intro="Ask them to open the Family tab in Holdline and read you their code." action="Link our phones"
           onSubmit={async (d) => {

@@ -10,6 +10,7 @@ export function StateIcon({ level, className = "size-8 shrink-0" }: { level: Lev
 }
 
 const PATHS = {
+  agent: <><path d="M12 2.500 20 6v5.500c0 5-3.400 8.500-8 10-4.600-1.500-8-5-8-10V6z" /><path d="M8.500 11.500h.1M15.400 11.500h.1M9 15.500c2 1.200 4 1.200 6 0" /></>,
   call: <path d="M5 3h4l1.8 5-2.4 1.6a12 12 0 0 0 6 6L16 13.2l5 1.8v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />,
   mic: <><rect x="9" y="2.5" width="6" height="12" rx="3" /><path d="M5 11.500a7 7 0 0 0 14 0M12 18.500v3" /></>,
   check: <path d="M4 4h16v12H10l-5 4v-4H4zM8 8.5h8M8 12h5" />,

@@ -3,7 +3,7 @@
 // The idea behind Holdline: a scam warning follows the person into their next payment, so a
 // small, innocent-looking transfer is held when it comes right after a scam call.
 import { probOr, scoreRules } from "./detect";
-import type { Payment, Warning } from "./types";
+import type { Payment, Trusted, Warning } from "./types";
 
 const HOUR = 3_600_000;
 
@@ -67,7 +67,9 @@ export function agoText(ms: number): string {
 
 const SOURCE_TEXT = { call: "scam call was detected", message: "scam message was found", extension: "scam page was found" } as const;
 
-export function screenPayment(p: PaymentAttempt, history: Payment[], warnings: Warning[], now: number): Screening {
+export const isTrusted = (p: { upiId: string; amount: number }, trusted: Trusted[] = []) => trusted.some((x) => x.upiId.toLowerCase() === p.upiId.toLowerCase() && p.amount <= x.limit);
+
+export function screenPayment(p: PaymentAttempt, history: Payment[], warnings: Warning[], now: number, trusted: Trusted[] = []): Screening {
   const reasons: string[] = [];
   const base: number[] = [];
 
@@ -78,11 +80,13 @@ export function screenPayment(p: PaymentAttempt, history: Payment[], warnings: W
   const earliest = Math.min(...active.map((w) => w.at));
   const paidBefore = paidTimes.length > 0;
   // Someone first paid during the scam must not become "trusted" by that payment.
-  const known = paidTimes.some((t) => t < earliest);
+  const inLimit = isTrusted(p, trusted);
+  const known = inLimit || paidTimes.some((t) => t < earliest);
 
   const strongest = strongestWarning(warnings, now);
   let warnWeight = 0;
-  if (strongest) {
+  // Trust lifts only the warning. Scam wording and unusual amounts below still count.
+  if (strongest && !inLimit) {
     warnWeight = warningWeight(strongest, now) * (known ? 0.5 : 1);
     reasons.push(`A ${strongest.level === "high" ? "likely" : "possible"} ${SOURCE_TEXT[strongest.source]} ${agoText(now - strongest.at)}.`);
   }

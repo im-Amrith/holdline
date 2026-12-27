@@ -19,10 +19,10 @@ const NOTES = {
   error: "The AI check didn't work this time, so only the built-in rules were used.",
 } as const;
 
-export async function checkText(text: string): Promise<CheckResult> {
+export async function checkText(text: string, replyIn?: "Hindi"): Promise<CheckResult> {
   const rules = scoreRules(text);
   const clean = redact(text);
-  const reply = await chatJson(SYSTEM_PROMPT, buildUserPrompt(clean.text, rules, { maxChars: 8000 }));
+  const reply = await chatJson(SYSTEM_PROMPT, buildUserPrompt(clean.text, rules, { maxChars: 8000, replyIn }));
   const ai = reply.ok ? parseAiVerdict(reply.text) : null;
   if (!ai) return { verdict: combine(rules, null, { source: "RULES" }), hidden: null, aiNote: NOTES[reply.ok ? "error" : reply.reason], model: null };
   return {

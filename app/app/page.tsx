@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ProtectedApp } from "@/components/ProtectedApp";
+import { LangProvider } from "@/components/lang";
 import { Setup } from "@/components/Setup";
 import { Stage } from "@/components/Stage";
 import { api, useSaved } from "@/lib/client/api";
@@ -18,7 +19,7 @@ export default function ProtectedPage() {
       title={warned ? "A scam warning is on" : "Someone calling about money?"}
       text={warned ? `Payments to anyone new will wait for now. Talk to ${family} before you send anything.` : "Keep Holdline open and put the call on speaker. It listens for scam tricks, and pauses risky payments afterwards."}>
       {token ? (
-        <ProtectedApp token={token} onUnknown={() => setToken(null)} onView={setView} />
+        <LangProvider phone="protected"><ProtectedApp token={token} onUnknown={() => setToken(null)} onView={setView} /></LangProvider>
       ) : (
         <Setup title="What should we call you?" intro="No account and no password. Holdline remembers this device." action="Start"
           onSubmit={async (d) => setToken((await api<{ token: string }>("circle", null, { name: d.get("name") })).token)}>
